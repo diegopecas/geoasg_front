@@ -1,0 +1,114 @@
+// Estilos compartidos de las pantallas del Reporte ASG.
+// Paleta de GeoASG: morado (#667eea → #764ba2), tarjetas blancas y etiquetas azules.
+
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 1.5rem 20px 1rem;
+}
+
+.resumen-estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-estado {
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #eef0fb;
+  color: #4b5563;
+  border: 1px solid transparent;
+  cursor: default;
+
+  strong {
+    margin-left: 0.25rem;
+  }
+}
+
+.estado {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.sin_iniciar { background: #f3f4f6; color: #6b7280; }
+  &.borrador { background: #e0e7ff; color: #3730a3; }
+  &.en_revision { background: #dbeafe; color: #1d4ed8; }
+  &.devuelta { background: #fee2e2; color: #b91c1c; }
+  &.aprobada { background: #dcfce7; color: #15803d; }
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: 14px;
+  border-left: 4px solid var(--color-principal, #667eea);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  padding: 1.25rem;
+  margin: 0 20px 1.25rem;
+
+  h5 {
+    color: var(--color-acento, #764ba2);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.btn-geo {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+
+  &:hover:not(:disabled) {
+    color: #fff;
+    filter: brightness(1.05);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+.texto-ayuda {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .barra-superior,
+  .tarjeta {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+
+// Listas largas con desplazamiento (capítulos, mapeos)
+.lista-disponibles {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+// Tarjetas de errores y advertencias (importación de Excel)
+.tarjeta.borde-error {
+  border-left-color: #dc2626;
+
+  h5 { color: #b91c1c; }
+}
+
+.tarjeta.borde-aviso {
+  border-left-color: #d97706;
+
+  h5 { color: #b45309; }
+}
+
+.chip-estado.chip-alerta {
+  background: #fee2e2;
+  color: #b91c1c;
+}

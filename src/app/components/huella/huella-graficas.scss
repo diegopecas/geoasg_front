@@ -1,0 +1,70 @@
+// Tarjetas de indicadores y gráficas del módulo Huella y territorio
+.tarjetas-kpi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin: 0 20px 1.25rem;
+}
+
+.kpi {
+  background: #fff;
+  border-radius: 14px;
+  border-left: 4px solid #16a34a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  &.kpi-total {
+    border-left-color: #764ba2;
+  }
+}
+
+.kpi-nombre {
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.kpi-valor {
+  color: #1f2937;
+  font-size: 1.6rem;
+  font-weight: 700;
+
+  small {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-weight: 500;
+  }
+}
+
+.kpi-variacion {
+  font-size: 0.82rem;
+  color: #6b7280;
+
+  &.sube { color: #b91c1c; }
+  &.baja { color: #15803d; }
+}
+
+.kpi-nota {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.chip-alerta {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.contenedor-grafica {
+  position: relative;
+  height: 320px;
+}
+
+@media (max-width: 576px) {
+  .tarjetas-kpi {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}

@@ -1,0 +1,1517 @@
+// ============================================
+// VARIABLES
+// ============================================
+$gold-primary: var(--color-principal, #667eea);
+$gold-hover: var(--color-principal, #FFD54F);
+$gold-text-dark: var(--color-acento, #8B6914);
+$gold-text-medium: var(--color-acento, #A67C00);
+
+$black-primary: #1A1A1A;
+$ivory: #FAF8F3;
+$white: #FFFFFF;
+
+// Colores pastel vibrantes para bordes
+$pastel-pink: #FFB3D9;
+$pastel-peach: #FFCBA4;
+$pastel-yellow: var(--color-principal-suave, #FFF4A3);
+$pastel-mint: #B3F5D9;
+$pastel-sky: #A3D5FF;
+$pastel-lavender: #D4BAFF;
+$pastel-coral: #FFB3A7;
+$pastel-lime: #D4FF9F;
+
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+$transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// Colores confetti
+$confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #FF6BD6, #FF8C42, #A66CFF, #00D2FF;
+
+// ============================================
+// CONTENEDOR
+// ============================================
+.menu-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+// ============================================
+// FONDO
+// ============================================
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  // background-image se asigna dinámicamente desde el componente (tenant-aware con fallback)
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  transform: scale(1.05);
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 26, 26, 0.45) 0%,
+    rgba(45, 45, 45, 0.35) 50%,
+    rgba(26, 26, 26, 0.45) 100%
+  );
+  z-index: 1;
+}
+
+// ============================================
+// HEADER FLOTANTE TRANSPARENTE
+// ============================================
+.menu-header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: transparent;
+  padding: 32px 40px 0 40px;
+
+  @media (max-width: 768px) {
+    padding: 24px 20px 0 20px;
+  }
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 40px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+
+  @media (max-width: 1024px) {
+    padding: 20px 32px;
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+}
+
+// Logos (izquierda)
+.header-logos {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .genialisis-logo {
+    height: 100px;
+    width: auto;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    transition: $transition-base;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      height: 60px;
+    }
+  }
+
+  .logo-divider {
+    width: 3px;
+    height: 80px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      $gold-primary 20%,
+      $gold-primary 80%,
+      transparent 100%
+    );
+
+    @media (max-width: 768px) {
+      height: 50px;
+    }
+  }
+
+  .institution-logo {
+    height: 100px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+    transition: $transition-base;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      height: 60px;
+      max-width: 140px;
+    }
+  }
+}
+
+// Título (centro) con efecto de elevación
+.header-title {
+  text-align: center;
+  cursor: pointer;
+  transition: $transition-base;
+
+  @media (max-width: 768px) {
+    order: -1;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: $ivory;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    transition: $transition-base;
+
+    @media (max-width: 1024px) {
+      font-size: 28px;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 24px;
+    }
+  }
+
+  p {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(250, 248, 243, 0.9);
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: $transition-base;
+
+    @media (max-width: 768px) {
+      font-size: 13px;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+
+    h1 {
+      color: $white;
+      text-shadow: 0 4px 16px rgba(255, 255, 255, 0.4), 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    p {
+      color: $white;
+      text-shadow: 0 3px 10px rgba(255, 255, 255, 0.3), 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+  }
+}
+
+// ============================================
+// USUARIO Y BOTÓN SALIR (derecha)
+// ============================================
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+}
+
+.user-greeting {
+  font-size: 16px;
+  font-weight: 600;
+  color: $ivory;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
+}
+
+.help-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 2px solid $gold-primary;
+  border-radius: 50%;
+  color: $gold-primary;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: $gold-primary;
+    color: $black-primary;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent);
+  }
+
+  @media (max-width: 768px) {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 2px solid $gold-primary;
+  border-radius: 12px;
+  color: $ivory;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-base;
+
+  img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+    transition: $transition-base;
+  }
+
+  &:hover {
+    background: $gold-primary;
+    color: $black-primary;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent);
+
+    img {
+      filter: brightness(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, $gold-primary 0%, $gold-hover 100%);
+  border: none;
+  border-radius: 12px;
+  color: $black-primary;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-base;
+  box-shadow: $shadow-md;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+// ============================================
+// BANNER DE CUMPLEAÑOS
+// ============================================
+.birthday-banner-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px;
+  animation: bannerSlideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+.birthday-banner {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 249, 230, 0.95) 100%);
+  border-radius: 24px;
+  padding: 28px 32px;
+  border: 3px solid $gold-primary;
+  box-shadow: 
+    0 8px 40px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent),
+    0 0 60px color-mix(in srgb, var(--color-principal, #667eea) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+
+  @media (max-width: 768px) {
+    padding: 20px;
+    border-radius: 20px;
+  }
+}
+
+.birthday-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: $transition-base;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+
+  &:hover {
+    color: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.05);
+  }
+}
+
+.birthday-content {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+.birthday-image-container {
+  flex-shrink: 0;
+
+  .birthday-image {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    animation: birthdayBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent));
+
+    @media (max-width: 768px) {
+      width: 120px;
+      height: 120px;
+    }
+
+    @media (max-width: 400px) {
+      width: 100px;
+      height: 100px;
+    }
+  }
+}
+
+.birthday-text {
+  flex: 1;
+}
+
+.birthday-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #A66CFF);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite;
+
+  @media (max-width: 768px) {
+    font-size: 24px;
+  }
+
+  @media (max-width: 400px) {
+    font-size: 20px;
+  }
+}
+
+.birthday-message {
+  font-size: 16px;
+  font-weight: 500;
+  color: #555;
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
+}
+
+.birthday-from {
+  font-size: 14px;
+  font-weight: 600;
+  color: $gold-text-medium;
+  margin: 0;
+  font-style: italic;
+
+  @media (max-width: 768px) {
+    font-size: 13px;
+  }
+}
+
+// ============================================
+// CONFETTI
+// ============================================
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  animation: confettiFall linear forwards;
+
+  &:nth-child(8n+1) {
+    background: nth($confetti-colors, 1);
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+  }
+  &:nth-child(8n+2) {
+    background: nth($confetti-colors, 2);
+    border-radius: 2px;
+    width: 12px;
+    height: 6px;
+  }
+  &:nth-child(8n+3) {
+    background: nth($confetti-colors, 3);
+    border-radius: 50%;
+    width: 6px;
+    height: 6px;
+  }
+  &:nth-child(8n+4) {
+    background: nth($confetti-colors, 4);
+    border-radius: 2px;
+    width: 10px;
+    height: 5px;
+  }
+  &:nth-child(8n+5) {
+    background: nth($confetti-colors, 5);
+    border-radius: 50%;
+    width: 9px;
+    height: 9px;
+  }
+  &:nth-child(8n+6) {
+    background: nth($confetti-colors, 6);
+    border-radius: 2px;
+    width: 7px;
+    height: 12px;
+  }
+  &:nth-child(8n+7) {
+    background: nth($confetti-colors, 7);
+    border-radius: 50%;
+    width: 11px;
+    height: 11px;
+  }
+  &:nth-child(8n+8) {
+    background: nth($confetti-colors, 8);
+    border-radius: 2px;
+    width: 8px;
+    height: 4px;
+  }
+}
+
+// ============================================
+// ANIMACIONES DE CUMPLEAÑOS
+// ============================================
+@keyframes bannerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes birthdayBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(200px) rotate(720deg) scale(0.5);
+  }
+}
+
+// ============================================
+// ACCESOS RÁPIDOS
+// ============================================
+.accesos-rapidos-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 40px 0 40px;
+  animation: fadeInUp 0.6s ease-out forwards;
+
+  @media (max-width: 768px) {
+    padding: 12px 20px 0 20px;
+  }
+}
+
+.accesos-rapidos-container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+.accesos-rapidos-header {
+  margin-bottom: 12px;
+}
+
+.accesos-rapidos-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.3px;
+}
+
+.accesos-rapidos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.acceso-rapido-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid transparent;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: $transition-base;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background: $white;
+    border-color: $gold-primary;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.acceso-icono {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.acceso-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: $gold-text-dark;
+  white-space: nowrap;
+}
+
+.acceso-pin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-left: 2px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  transition: $transition-base;
+  opacity: 0.4;
+  color: #999;
+
+  &:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &.fijado {
+    opacity: 1;
+    font-size: 14px;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// MENÚ EN ÁRBOL + BUSCADOR
+// ============================================
+.menu-arbol {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 40px 60px 40px;
+  animation: fadeInUp 0.6s ease-out forwards;
+
+  @media (max-width: 1024px) {
+    padding: 24px 24px 40px 24px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px 20px 32px 20px;
+  }
+}
+
+// ---- Buscador ----
+.menu-buscador {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto 28px auto;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid $gold-primary;
+  border-radius: 16px;
+  padding: 4px 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2), 0 0 0 4px color-mix(in srgb, var(--color-principal, #667eea) 12%, transparent);
+  transition: $transition-base;
+
+  &:focus-within {
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--color-principal, #667eea) 35%, transparent), 0 0 0 4px color-mix(in srgb, var(--color-principal, #667eea) 20%, transparent);
+    transform: translateY(-1px);
+  }
+}
+
+.buscador-icono {
+  font-size: 20px;
+  line-height: 1;
+  margin-right: 8px;
+  opacity: 0.8;
+}
+
+.buscador-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: $black-primary;
+
+  &::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+    font-weight: 400;
+  }
+}
+
+.buscador-limpiar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: $gold-primary;
+    color: $black-primary;
+  }
+}
+
+// Refresco de la lista de personas: discreto, no compite con el buscador
+.buscador-refrescar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: 6px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.06);
+    color: $gold-text-medium;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &.girando {
+    color: $gold-text-medium;
+    animation: girarRefresco 0.8s linear infinite;
+  }
+}
+
+@keyframes girarRefresco {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.menu-sin-resultados {
+  text-align: center;
+  color: $ivory;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 32px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+// ============================================
+// RESULTADOS DE PERSONAS
+// ============================================
+.personas-resultados {
+  max-width: 640px;
+  margin: 0 auto 28px auto;
+}
+
+.personas-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.personas-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: $ivory;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.personas-conteo {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(250, 248, 243, 0.75);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.persona-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-principal, #667eea) 50%, transparent);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.persona-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  transition: $transition-base;
+
+  &:hover {
+    background: $white;
+  }
+
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+}
+
+.persona-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.persona-nombre {
+  font-size: 15px;
+  font-weight: 700;
+  color: $gold-text-dark;
+  line-height: 1.2;
+}
+
+.persona-documento {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.persona-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+// La insignia es un botón: lleva directo a la opción de ese rol
+.persona-badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 50%, transparent);
+  font-size: 11px;
+  font-family: inherit;
+  font-weight: 700;
+  color: $gold-text-dark;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: $gold-primary;
+    border-color: $gold-primary;
+    color: $black-primary;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+  }
+
+  // Inactivo: en gris, sin el dorado de la marca
+  &.inactivo {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.15);
+    color: rgba(0, 0, 0, 0.45);
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.12);
+      border-color: rgba(0, 0, 0, 0.25);
+      color: rgba(0, 0, 0, 0.6);
+      box-shadow: none;
+    }
+  }
+}
+
+.persona-chevron {
+  font-size: 13px;
+  color: $gold-text-medium;
+  transition: transform 0.25s ease;
+
+  &.abierto {
+    transform: rotate(90deg);
+  }
+}
+
+.persona-destinos {
+  padding: 8px 12px 12px 12px;
+}
+
+// Aviso de que lo buscado es una opción de la ficha, no del menú
+.aviso-opcion-ficha {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto 14px auto;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 45%, transparent);
+  font-size: 0.88rem;
+  color: rgba(0, 0, 0, 0.72);
+  line-height: 1.4;
+
+  .aviso-icono {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+  }
+}
+
+.persona-destino-bloque {
+  margin: 4px 0;
+}
+
+// Chevron para desplegar las opciones de la ficha del cliente o del colaborador
+.destino-chevron {
+  margin-left: auto;
+  padding: 0 4px;
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+
+  &.abierto {
+    transform: rotate(90deg);
+  }
+}
+
+// Opciones de la ficha, bajo el destino
+.destino-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 6px 4px 14px;
+}
+
+.destino-opcion {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: rgba(0, 0, 0, 0.75);
+  transition: $transition-base;
+
+  &:hover {
+    background: $white;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-principal, #667eea) 28%, transparent);
+  }
+}
+
+.destino-opcion-icono {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.persona-destino {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin: 4px 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: $white;
+    transform: translateX(3px);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  }
+
+  // Inactivo: apagado, pero se puede abrir igual
+  &.inactivo {
+    background: rgba(255, 255, 255, 0.55);
+
+    .destino-tipo,
+    .destino-detalle {
+      color: rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+.destino-tipo {
+  font-size: 13px;
+  font-weight: 700;
+  color: $gold-text-dark;
+  white-space: nowrap;
+}
+
+.destino-detalle {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.6);
+  line-height: 1.2;
+}
+
+.destino-estado {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+// ---- Grilla de secciones raíz ----
+.menu-secciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.menu-seccion-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-principal, #667eea) 50%, transparent);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  &.es-link .seccion-header:hover {
+    background: color-mix(in srgb, var(--color-principal, #667eea) 18%, transparent);
+  }
+}
+
+.seccion-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.seccion-icono {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.seccion-icono-img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+.seccion-titulo {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  color: $ivory;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.seccion-chevron {
+  font-size: 16px;
+  color: $gold-primary;
+  transition: transform 0.25s ease;
+
+  &.abierto {
+    transform: rotate(90deg);
+  }
+}
+
+.seccion-hijos {
+  padding: 0 12px 14px 12px;
+}
+
+// ---- Listas anidadas del árbol ----
+.arbol-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.arbol-item {
+  position: relative;
+}
+
+.arbol-nodo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin: 2px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  transition: $transition-base;
+
+  &:hover {
+    background: $white;
+    transform: translateX(3px);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  }
+
+  &.es-grupo {
+    background: rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+  }
+}
+
+.nodo-icono {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.nodo-icono-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.nodo-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: $gold-text-dark;
+  line-height: 1.2;
+}
+
+.nodo-chevron {
+  font-size: 13px;
+  color: $gold-text-medium;
+  transition: transform 0.25s ease;
+
+  &.abierto {
+    transform: rotate(90deg);
+  }
+}
+
+// Indentación progresiva por nivel mediante guía vertical
+.arbol-subnivel {
+  margin-left: 14px;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--color-principal, #667eea) 35%, transparent);
+}
+
+// Resaltado de coincidencias de búsqueda
+::ng-deep .menu-highlight {
+  background: $gold-primary;
+  color: $black-primary;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
+// ============================================
+// SWEETALERT2
+// ============================================
+:host ::ng-deep {
+  .swal2-popup {
+    border-radius: 20px !important;
+    background: $ivory !important;
+  }
+
+  .swal2-title {
+    color: $gold-text-dark !important;
+    font-weight: 700 !important;
+  }
+
+  .swal2-styled.swal2-confirm {
+    background: linear-gradient(135deg, $gold-primary, $gold-hover) !important;
+    color: $black-primary !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+
+    &:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent) !important;
+    }
+  }
+}
+
+// ============================================
+// OPCIONES ENCONTRADAS (lista plana del buscador)
+// ============================================
+.opciones-resultados {
+  max-width: 640px;
+  margin: 0 auto 28px auto;
+}
+
+.opciones-lista {
+  max-height: 60vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 193, 7, 0.25);
+  border-radius: 14px;
+  padding: 6px;
+}
+
+.opcion-resultado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 2px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  transition: $transition-base;
+
+  &:hover,
+  &.activo {
+    background: $white;
+    box-shadow: 0 3px 12px rgba(255, 193, 7, 0.3);
+    transform: translateX(3px);
+  }
+
+  &.activo .opcion-ir {
+    opacity: 1;
+  }
+}
+
+.opcion-icono {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.opcion-icono-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.opcion-textos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.opcion-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: $black-primary;
+}
+
+.opcion-camino {
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.opcion-ir {
+  font-size: 15px;
+  color: $gold-text-medium;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+// ---- Botón "Ver todo el menú" ----
+.menu-completo-toggle {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 24px auto;
+}
+
+.btn-menu-completo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 193, 7, 0.6);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: $ivory;
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: rgba(255, 193, 7, 0.25);
+    border-color: $gold-primary;
+  }
+
+  .btn-menu-chevron {
+    color: $gold-primary;
+    transition: transform 0.25s ease;
+  }
+
+  &.abierto .btn-menu-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+// Campana de notificaciones
+.campana-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border: 2px solid $gold-primary;
+  border-radius: 12px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: $gold-primary;
+    transform: translateY(-2px);
+  }
+}
+
+.campana-conteo {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+// Ícono de Font Awesome en las tarjetas raíz que no tienen imagen
+.seccion-icono-fa {
+  width: 30px;
+  font-size: 24px;
+  text-align: center;
+  flex-shrink: 0;
+  color: $gold-primary;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}

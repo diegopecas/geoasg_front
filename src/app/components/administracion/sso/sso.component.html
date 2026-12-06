@@ -1,0 +1,50 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/sso.png'"></app-header>
+
+  <div class="container mt-4" *ngIf="model">
+    <div class="tarjeta mx-0">
+      <h5>En el portal de Microsoft</h5>
+      <p class="mb-2">El administrador de Microsoft del banco registra la aplicación en <strong>entra.microsoft.com</strong> (Registros de aplicaciones, plataforma Web) con esta dirección de redirección:</p>
+      <div class="input-group mb-2">
+        <input class="form-control" type="text" readonly [value]="model.url_retorno">
+        <button class="btn btn-outline-secondary" (click)="copiar(model.url_retorno)">Copiar</button>
+      </div>
+      <p class="texto-ayuda mb-0">Luego crea un secreto de cliente y te pasa el id del directorio, el id de la aplicación y el secreto. El usuario se cruza por su correo: debe existir en GeoASG con el mismo correo de Microsoft.</p>
+    </div>
+
+    <div class="tarjeta mx-0">
+      <h5>Datos de la aplicación</h5>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="directorio" class="form-label">Id del directorio (tenant)</label>
+          <input class="form-control" type="text" id="directorio" [(ngModel)]="model.directorio">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="aplicacion" class="form-label">Id de la aplicación (cliente)</label>
+          <input class="form-control" type="text" id="aplicacion" [(ngModel)]="model.identificador">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="secreto" class="form-label">Secreto de cliente</label>
+          <input class="form-control" type="password" id="secreto" autocomplete="new-password" [(ngModel)]="secretoNuevo">
+          <small class="form-text text-muted">{{ model.tiene_secreto ? 'Guardado: ' + model.secreto_mascara + '. Escribe otro solo si cambia.' : 'Sin secreto guardado.' }}</small>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="app" class="form-label">Dirección de GeoASG</label>
+          <input class="form-control" type="text" id="app" [(ngModel)]="model.url_aplicacion">
+          <small class="form-text text-muted">A dónde vuelve el usuario después de entrar con Microsoft</small>
+        </div>
+      </div>
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="activo" [(ngModel)]="model.activo">
+        <label class="form-check-label" for="activo">Mostrar el botón Entrar con Microsoft en el ingreso</label>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+    </div>
+  </div>
+</div>

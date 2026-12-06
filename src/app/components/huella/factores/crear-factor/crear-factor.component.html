@@ -1,0 +1,61 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/huella-factores.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="codigo" class="form-label">Código <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="codigo" [(ngModel)]="model.codigo">
+      </div>
+      <div class="col-md-8 mb-3">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="nombre" [(ngModel)]="model.nombre">
+      </div>
+      <div class="col-md-8 mb-3">
+        <label for="categoria" class="form-label">Categoría <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="categoria" [(ngModel)]="model.categoria">
+          <option *ngFor="let c of categorias" [ngValue]="c.codigo">Alcance {{ c.alcance }} · {{ c.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3 d-flex align-items-end">
+        <span class="badge bg-success fs-6" *ngIf="alcance">{{ alcance }}</span>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="unidad" class="form-label">Unidad de la actividad <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="unidad" [(ngModel)]="model.unidad_actividad">
+        <small class="form-text text-muted">En qué se mide el consumo: kWh, galón, m³, kg, km</small>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="factor" class="form-label">kg de CO2e por unidad <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" inputmode="decimal" id="factor" [(ngModel)]="model.factor">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="anio" class="form-label">Año de vigencia</label>
+        <input class="form-control form-control-lg" type="number" id="anio" [(ngModel)]="model.anio_vigencia">
+      </div>
+      <div class="col-md-8 mb-3">
+        <label for="fuente" class="form-label">Fuente</label>
+        <input class="form-control form-control-lg" type="text" id="fuente" [(ngModel)]="model.fuente">
+        <small class="form-text text-muted">De dónde sale el factor: UPME, FECOC, IPCC, proveedor</small>
+      </div>
+      <div class="col-md-4 mb-3 d-flex align-items-end">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="activo" [(ngModel)]="model.activo">
+          <label class="form-check-label" for="activo">Activo</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-2 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

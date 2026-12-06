@@ -1,0 +1,67 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/huella-datos.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label for="periodo" class="form-label">Periodo <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="periodo" [(ngModel)]="model.id_periodo" [disabled]="accion !== 'crear'">
+          <option *ngFor="let p of periodos" [ngValue]="p.id">{{ p.anio }}</option>
+        </select>
+      </div>
+      <div class="col-md-9 mb-3">
+        <label for="factor" class="form-label">Factor de emisión <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="factor" [(ngModel)]="model.id_factor">
+          <option *ngFor="let f of factores" [ngValue]="f.id">Alcance {{ f.alcance }} · {{ f.nombre }} ({{ f.unidad_actividad }})</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="sede" class="form-label">Sede</label>
+        <select class="form-select form-select-lg" id="sede" [(ngModel)]="model.id_sede">
+          <option value="">Toda la organización</option>
+          <option *ngFor="let s of sedes" [value]="s.id">{{ s.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="mes" class="form-label">Mes</label>
+        <select class="form-select form-select-lg" id="mes" [(ngModel)]="model.mes">
+          <option [ngValue]="null">Año completo</option>
+          <option *ngFor="let m of meses; let i = index" [ngValue]="i + 1">{{ m }}</option>
+        </select>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label for="cantidad" class="form-label">Cantidad <span class="text-danger">*</span> <small class="text-muted" *ngIf="factor">({{ factor.unidad_actividad }})</small></label>
+        <input class="form-control form-control-lg" type="text" inputmode="decimal" id="cantidad" [(ngModel)]="model.cantidad">
+      </div>
+      <div class="col-md-3 mb-3" *ngIf="factor?.categoria === 'electricidad'">
+        <label for="renovable" class="form-label">% de energía renovable</label>
+        <input class="form-control form-control-lg" type="text" inputmode="decimal" id="renovable" [(ngModel)]="model.porcentaje_renovable">
+        <small class="form-text text-muted">Con certificados I-REC o contrato verde; cuenta para el método de mercado</small>
+      </div>
+      <div class="col-md-9 mb-3">
+        <label for="referencia" class="form-label">Soporte</label>
+        <input class="form-control form-control-lg" type="text" id="referencia" [(ngModel)]="model.referencia">
+        <small class="form-text text-muted">Factura, contrato o archivo que respalda el dato (lo pide el verificador)</small>
+      </div>
+      <div class="col-12 mb-3">
+        <label for="observacion" class="form-label">Observación</label>
+        <textarea class="form-control" id="observacion" rows="2" [(ngModel)]="model.observacion"></textarea>
+      </div>
+    </div>
+    <div class="tarjeta mx-0" *ngIf="emision !== null">
+      <p class="mb-0">Emisión estimada: <strong>{{ emision | numeroCo:'1.0-3' }} t CO2e</strong> ({{ factor.factor | numeroCo:'1.0-4' }} kg CO2e por {{ factor.unidad_actividad }})</p>
+    </div>
+  </div>
+
+  <div class="container mt-2 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

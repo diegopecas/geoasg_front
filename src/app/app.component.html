@@ -1,0 +1,7 @@
+<router-outlet></router-outlet>
+<ngx-spinner>
+  <div class="player-container" [class.is-hiding]="!loading">
+    <!-- WebP animado: conserva la transparencia en todos los navegadores -->
+    <img class="player" src="assets/images/spinner-loader.webp" alt="Cargando" />
+  </div>
+</ngx-spinner>

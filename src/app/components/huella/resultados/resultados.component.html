@@ -1,0 +1,46 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/huella'" [regresar]="'/huella'"
+    [iconoTitulo]="'/assets/images/huella-resultados.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="resumen-estados" *ngIf="actual">
+      <span class="chip-estado">Datos <strong>{{ actual.datos }}</strong></span>
+      <span class="chip-estado" [class.chip-alerta]="actual.sin_soporte > 0">Sin soporte <strong>{{ actual.sin_soporte }}</strong></span>
+    </div>
+  </div>
+
+  <div class="tarjetas-kpi" *ngIf="actual">
+    <div class="kpi" *ngFor="let t of tarjetas" [class.kpi-total]="t.nombre === 'Total'">
+      <span class="kpi-nombre">{{ t.nombre }}</span>
+      <span class="kpi-valor">{{ t.valor | numeroCo:'1.0-1' }} <small>t CO2e</small></span>
+      <span class="kpi-variacion" *ngIf="t.variacion !== null" [class.sube]="t.variacion > 0" [class.baja]="t.variacion < 0">
+        {{ t.variacion > 0 ? '▲' : '▼' }} {{ (t.variacion < 0 ? -t.variacion : t.variacion) | numeroCo:'1.0-1' }}% frente a {{ anterior?.anio }}
+      </span>
+      <span class="kpi-nota">{{ t.nota }}</span>
+    </div>
+  </div>
+
+  <div class="tarjeta" *ngIf="actual && actual.datos === 0">
+    <p class="mb-0 texto-ayuda">Este periodo aún no tiene datos de actividad. Regístralos en Datos de actividad o pásalos desde Consumos de energía y agua.</p>
+  </div>
+
+  <div class="row mx-2 g-3" [class.d-none]="!actual || actual.datos === 0">
+    <div class="col-lg-6">
+      <div class="tarjeta mx-0 h-100">
+        <h5>Emisiones por categoría (t CO2e, ubicación)</h5>
+        <div class="contenedor-grafica"><canvas #graficaCategorias></canvas></div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="tarjeta mx-0 h-100">
+        <h5>Emisiones por sede (t CO2e)</h5>
+        <div class="contenedor-grafica"><canvas #graficaSedes></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3" *ngIf="categorias.length > 0">
+    <app-tablas [titulos]="titulosCategorias" [datos]="categorias" [columnasFiltro]="['Alcance']"></app-tablas>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"></app-header>
+
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-3 mb-3">
+        <label for="codigo" class="form-label">Código <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg text-uppercase" type="text" id="codigo" [(ngModel)]="model.codigo">
+      </div>
+      <div class="col-md-7 mb-3">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="nombre" [(ngModel)]="model.nombre">
+      </div>
+      <div class="col-md-2 mb-3">
+        <label for="orden" class="form-label">Orden</label>
+        <input class="form-control form-control-lg" type="number" id="orden" [(ngModel)]="model.orden">
+      </div>
+      <div class="col-12 mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <input class="form-control" type="text" id="descripcion" [(ngModel)]="model.descripcion">
+      </div>
+      <div class="col-12 mb-3">
+        <label for="tabla" class="form-label">Tabla de donde sale el dato <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="tabla" [(ngModel)]="model.id_plantilla" (ngModelChange)="alCambiarTabla()">
+          <option value="">Escoge la tabla</option>
+          <option *ngFor="let p of plantillas" [value]="p.id">{{ p.codigo }} · {{ p.titulo }}</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3" *ngIf="pideFila">
+        <label for="fila" class="form-label">Fila</label>
+        <select class="form-select" id="fila" [(ngModel)]="model.id_fila">
+          <option value="">Todas (se suman)</option>
+          <option *ngFor="let f of plantilla?.filas" [value]="f.id">{{ f.etiqueta }}</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3" *ngIf="pideColumna">
+        <label for="columna" class="form-label">Columna</label>
+        <select class="form-select" id="columna" [(ngModel)]="model.id_columna">
+          <option value="">Todas (se suman)</option>
+          <option *ngFor="let c of plantilla?.columnas" [value]="c.id">{{ c.etiqueta }}</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="unidad" class="form-label">Unidad</label>
+        <input class="form-control" type="text" id="unidad" [(ngModel)]="model.unidad">
+      </div>
+      <div class="col-md-2 col-6 mb-3">
+        <label for="decimales" class="form-label">Decimales</label>
+        <input class="form-control" type="number" min="0" max="4" id="decimales" [(ngModel)]="model.decimales">
+      </div>
+      <div class="col-md-6 col-12 mb-3">
+        <label for="sentido" class="form-label">Sentido</label>
+        <select class="form-select" id="sentido" [(ngModel)]="model.sentido">
+          <option *ngFor="let s of sentidos" [value]="s.codigo">{{ s.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-4 col-6 mb-3">
+        <label for="meta" class="form-label">Meta</label>
+        <input class="form-control" type="text" inputmode="decimal" id="meta" [(ngModel)]="model.meta">
+      </div>
+      <div class="col-md-4 col-6 mb-3">
+        <label for="anioMeta" class="form-label">Año de la meta</label>
+        <input class="form-control" type="number" id="anioMeta" [(ngModel)]="model.anio_meta">
+      </div>
+      <div class="col-md-4 mb-3 d-flex align-items-end">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="activo" [(ngModel)]="model.activo">
+          <label class="form-check-label" for="activo">Activo en el tablero</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-2 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

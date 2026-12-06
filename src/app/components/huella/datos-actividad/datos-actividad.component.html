@@ -1,0 +1,33 @@
+<div class="modulo">
+  <app-header
+    [tituloModulo]="titulo"
+    [mostrarCrear]="true"
+    [accion]="'ConsultarTodos'"
+    [raiz]="raiz"
+    [regresar]="'/huella'"
+    [iconoTitulo]="'/assets/images/huella-datos.png'"
+  ></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="resumen-estados" *ngIf="periodo">
+      <span class="chip-estado">Datos <strong>{{ datos.length }}</strong></span>
+      <span class="chip-estado">Total <strong>{{ total | numeroCo:'1.0-1' }} t CO2e</strong></span>
+    </div>
+  </div>
+
+  <div class="tarjeta" *ngIf="periodo && periodo.estado !== 'abierto'">
+    <p class="mb-0 texto-ayuda">El periodo {{ periodo.anio }} está cerrado: sus datos se pueden consultar pero no cambiar.</p>
+  </div>
+
+  <app-tablas
+    [titulos]="titulos"
+    [datos]="datos"
+    [raiz]="raiz"
+    [accionEditar]="periodo?.estado === 'abierto'"
+    [accionEliminar]="periodo?.estado === 'abierto'"
+    [mostrarBuscar]="true"
+    [columnasFiltro]="columnasFiltro"
+    (clicAccion)="clicAccion($event)"
+  ></app-tablas>
+</div>

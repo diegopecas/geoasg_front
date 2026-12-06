@@ -1,0 +1,25 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-aprobaciones.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-geo" [disabled]="seleccionados.length === 0" (click)="aprobar()">✔ Aprobar seleccionadas ({{ seleccionados.length }})</button>
+      <button class="btn btn-outline-danger" [disabled]="seleccionados.length === 0" (click)="devolver()">↩ Devolver seleccionadas</button>
+    </div>
+  </div>
+
+  <p class="texto-ayuda mx-4" *ngIf="periodo && datos.length === 0">No tienes tablas pendientes de revisión en este periodo.</p>
+
+  <app-tablas
+    [titulos]="titulos"
+    [datos]="datos"
+    [acciones]="acciones"
+    [mostrarBuscar]="true"
+    [columnasFiltro]="columnasFiltro"
+    [seleccionMultiple]="true"
+    (seleccionCambiada)="seleccionados = $event"
+    (clicAccion)="clicAccion($event)"
+  ></app-tablas>
+</div>

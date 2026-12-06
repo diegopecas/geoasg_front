@@ -1,0 +1,28 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-reporte-estandar.png'"></app-header>
+
+  <div class="barra-superior">
+    <div class="d-flex gap-3 flex-wrap align-items-end">
+      <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+      <div>
+        <label for="estandar" class="form-label mb-1 texto-ayuda">Estándar</label>
+        <select id="estandar" class="form-select" [(ngModel)]="idEstandar" (ngModelChange)="cargar()">
+          <option *ngFor="let e of estandares" [value]="e.id">{{ e.codigo }} · {{ e.nombre }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="resumen-estados" *ngIf="resultado">
+      <span class="chip-estado">Códigos <strong>{{ resultado.resumen.codigos }}</strong></span>
+      <span class="chip-estado">Con tablas <strong>{{ resultado.resumen.con_tablas }}</strong></span>
+      <span class="chip-estado">Tablas aprobadas <strong>{{ resultado.resumen.completos }}</strong></span>
+      <span class="chip-estado chip-alerta" *ngIf="resultado.resumen.sin_area > 0">Sin área <strong>{{ resultado.resumen.sin_area }}</strong></span>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <p class="texto-ayuda mb-0">Un indicador se captura una sola vez y sirve para todos los estándares a los que está mapeado; la columna También cubre muestra los demás. El mapeo se hace en Configuración del reporte, opción Indicadores.</p>
+  </div>
+
+  <app-tablas [titulos]="titulos" [datos]="filas" [mostrarBuscar]="true" [columnasFiltro]="['Asunto', 'Área', 'Estado', 'Omisión', 'Verificado']"></app-tablas>
+</div>

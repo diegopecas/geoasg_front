@@ -1,0 +1,51 @@
+<div class="modulo">
+  <app-header
+    [tituloModulo]="titulo"
+    [mostrarCrear]="false"
+    [raiz]="regresar"
+    [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/asg-periodos.png'">
+  </app-header>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <label for="anio" class="form-label">Año <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" inputmode="numeric" id="anio" [(ngModel)]="model.anio" [disabled]="!editable">
+      </div>
+      <div class="col-md-6 mb-4">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="nombre" [(ngModel)]="model.nombre" [disabled]="!editable">
+      </div>
+      <div class="col-md-6 mb-4">
+        <label for="fecha_limite_captura" class="form-label">Fecha límite de captura</label>
+        <app-fecha-input tamano="lg" inputId="fecha_limite_captura" [(ngModel)]="model.fecha_limite_captura" [disabled]="!editable"></app-fecha-input>
+        <small class="form-text text-muted">Hasta cuándo pueden diligenciar las áreas</small>
+      </div>
+      <div class="col-md-6 mb-4">
+        <label for="estado" class="form-label">Estado <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="estado" [(ngModel)]="model.estado" [disabled]="!editable">
+          <option [ngValue]="null">Selecciona...</option>
+          <option *ngFor="let o of estados" [ngValue]="o.valor">{{ o.texto }}</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-4 d-flex align-items-end">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="es_historico" [(ngModel)]="model.es_historico" [disabled]="!editable">
+          <label class="form-check-label" for="es_historico">Año histórico (cargado desde Excel)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6" *ngIf="editable">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

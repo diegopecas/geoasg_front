@@ -1,0 +1,37 @@
+.capitulo {
+  padding: 0.9rem 1.1rem;
+}
+
+.capitulo-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.capitulo-orden {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eef0fb;
+  color: #764ba2;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.capitulo-cuerpo {
+  margin-top: 0.9rem;
+
+  textarea {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 576px) {
+  .capitulo-cabecera .estado {
+    display: none;
+  }
+}

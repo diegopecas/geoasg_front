@@ -1,0 +1,52 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/seguridad-acceso.png'"></app-header>
+
+  <div class="container mt-4" *ngIf="model">
+    <div class="tarjeta mx-0">
+      <h5>Segundo factor de autenticación</h5>
+      <div class="form-check form-switch mb-2">
+        <input class="form-check-input" type="checkbox" id="mfa" [(ngModel)]="model.mfa_obligatorio">
+        <label class="form-check-label" for="mfa">Obligatorio para todos los usuarios</label>
+      </div>
+      <p class="texto-ayuda mb-0">{{ model.usuarios_con_mfa }} de {{ model.usuarios_activos }} usuarios activos ya lo tienen. Se usa una app autenticadora (Microsoft o Google Authenticator). Quien entra con Microsoft usa el segundo factor de su cuenta de Microsoft.</p>
+    </div>
+
+    <div class="tarjeta mx-0">
+      <h5>Avisos</h5>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label for="dias" class="form-label">Días de aviso antes de la fecha límite</label>
+          <input class="form-control" type="number" id="dias" min="1" max="60" [(ngModel)]="model.dias_alerta_vencimiento">
+        </div>
+      </div>
+      <div class="form-check form-switch mb-3">
+        <input class="form-check-input" type="checkbox" id="correo" [(ngModel)]="model.notificaciones_correo_activo">
+        <label class="form-check-label" for="correo">Enviar también los avisos por correo</label>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="url" class="form-label">Dirección del servicio de correo</label>
+          <input class="form-control" type="text" id="url" [(ngModel)]="model.correo_api_url">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="llave" class="form-label">Llave del servicio de correo</label>
+          <input class="form-control" type="password" id="llave" autocomplete="new-password" [(ngModel)]="llaveNueva">
+          <small class="form-text text-muted">{{ model.tiene_correo_api_key ? 'Guardada: ' + model.correo_api_key_mascara + '. Escribe otra solo si cambia.' : 'Sin llave guardada.' }}</small>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="app" class="form-label">Dirección de GeoASG</label>
+          <input class="form-control" type="text" id="app" [(ngModel)]="model.url_aplicacion">
+          <small class="form-text text-muted">Para los enlaces de los correos y el regreso del inicio con Microsoft</small>
+        </div>
+      </div>
+      <button class="btn btn-outline-secondary" [disabled]="!model.notificaciones_correo_activo" (click)="probarCorreo()">✉️ Enviarme un correo de prueba</button>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+    </div>
+  </div>
+</div>

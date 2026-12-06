@@ -1,0 +1,66 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/menu'" [regresar]="'/menu'"
+    [iconoTitulo]="'/assets/images/colaboradores.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="tarjeta mx-0">
+      <h5>Mis datos</h5>
+      <p class="mb-1"><strong>{{ nombreCompleto }}</strong></p>
+      <p class="mb-1">Usuario: {{ usuario.usuario }}</p>
+      <p class="mb-0">Correo: {{ usuario.correo_electronico }}</p>
+    </div>
+
+    <div class="tarjeta mx-0">
+      <h5>Cambiar mi clave</h5>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="actual">Clave actual</label>
+          <input class="form-control" id="actual" [type]="verClaves ? 'text' : 'password'" autocomplete="current-password" [(ngModel)]="claveActual">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="nueva">Clave nueva</label>
+          <input class="form-control" id="nueva" [type]="verClaves ? 'text' : 'password'" autocomplete="new-password" [(ngModel)]="claveNueva">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="confirmar">Confirmar clave nueva</label>
+          <input class="form-control" id="confirmar" [type]="verClaves ? 'text' : 'password'" autocomplete="new-password" [(ngModel)]="claveConfirmacion">
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-center flex-wrap">
+        <button class="btn btn-geo" (click)="cambiarClave()">Cambiar clave</button>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="ver" [(ngModel)]="verClaves">
+          <label class="form-check-label" for="ver">Ver claves</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta mx-0" *ngIf="mfa">
+      <h5>Segundo factor de autenticación</h5>
+      <ng-container *ngIf="mfa.activo == 1">
+        <p class="mb-2">✅ Activo: al entrar te pedimos el código de tu app autenticadora.</p>
+        <button class="btn btn-outline-danger" *ngIf="mfa.obligatorio != 1" (click)="desactivarMfa()">Quitar segundo factor</button>
+        <p class="texto-ayuda mb-0" *ngIf="mfa.obligatorio == 1">Tu empresa lo exige. Si cambias de celular, pide al administrador que lo restablezca.</p>
+      </ng-container>
+      <ng-container *ngIf="mfa.activo != 1">
+        <p class="mb-2" *ngIf="!registro">Protege tu cuenta con un código que cambia cada 30 segundos en tu celular (Microsoft o Google Authenticator).</p>
+        <button class="btn btn-geo" *ngIf="!registro" (click)="iniciarMfa()">Activar segundo factor</button>
+        <div *ngIf="registro" class="row g-3 align-items-center">
+          <div class="col-md-auto text-center">
+            <img *ngIf="qr" [src]="qr" alt="Código QR del segundo factor" width="200" height="200">
+          </div>
+          <div class="col-md">
+            <p class="mb-1">1. Escanea el código con la app autenticadora.</p>
+            <p class="texto-ayuda">Si no puedes escanearlo, escribe esta clave: <strong class="text-break">{{ registro.secreto }}</strong></p>
+            <p class="mb-1">2. Escribe el código de 6 números que muestra la app.</p>
+            <div class="d-flex gap-2 flex-wrap">
+              <input class="form-control" style="max-width: 180px" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" [(ngModel)]="codigoMfa">
+              <button class="btn btn-geo" (click)="confirmarMfa()">Confirmar</button>
+              <button class="btn btn-outline-secondary" (click)="registro = null">Cancelar</button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

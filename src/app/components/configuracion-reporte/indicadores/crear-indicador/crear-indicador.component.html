@@ -1,0 +1,97 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/asg-indicadores.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="bloque">
+      <h5>Datos del indicador</h5>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="codigo">Código <span class="text-danger">*</span></label>
+          <input class="form-control form-control-lg" id="codigo" [(ngModel)]="model.codigo">
+          <small class="text-muted">Por ejemplo GRI 2-7 o BdB.13</small>
+        </div>
+        <div class="col-md-8 mb-3">
+          <label class="form-label" for="nombre">Nombre <span class="text-danger">*</span></label>
+          <input class="form-control form-control-lg" id="nombre" [(ngModel)]="model.nombre">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="asunto">Asunto</label>
+          <input class="form-control form-control-lg" id="asunto" [(ngModel)]="model.asunto">
+          <small class="text-muted">El tema que agrupa en la Tabla ASG</small>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="area">Área responsable</label>
+          <select class="form-select form-select-lg" id="area" [(ngModel)]="model.id_area_responsable">
+            <option [ngValue]="null">Selecciona...</option>
+            <option *ngFor="let a of areas" [ngValue]="a.id">{{ a.nombre }}</option>
+          </select>
+          <small class="text-muted">El área que diligencia las tablas de este indicador</small>
+        </div>
+        <div class="col-12 mb-2">
+          <label class="form-label" for="descripcion">Descripción</label>
+          <textarea class="form-control" id="descripcion" rows="3" [(ngModel)]="model.descripcion"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <h5>Estándares a los que le cumple</h5>
+      <div class="row g-2">
+        <div class="col-md-4 col-sm-6" *ngFor="let e of estandares">
+          <div class="estandar" [class.activo]="estandarDe(e.id)">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" [id]="'est-' + e.id" [checked]="!!estandarDe(e.id)"
+                (change)="alternarEstandar(e.id, $any($event.target).checked)">
+              <label class="form-check-label" [for]="'est-' + e.id"><strong>{{ e.codigo }}</strong> {{ e.nombre }}</label>
+            </div>
+            <input *ngIf="estandarDe(e.id) as sel" class="form-control form-control-sm mt-2" [(ngModel)]="sel.codigo_en_estandar"
+              aria-label="Código en el estándar" title="Código del indicador dentro de ese estándar">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <h5>Literales del indicador</h5>
+      <div class="literal" *ngFor="let r of model.requisitos; let i = index">
+        <div class="row g-2 align-items-end">
+          <div class="col-3 col-md-1">
+            <label class="form-label">Literal</label>
+            <input class="form-control" [(ngModel)]="r.literal">
+          </div>
+          <div class="col-9 col-md-6">
+            <label class="form-label">Qué pide</label>
+            <input class="form-control" [(ngModel)]="r.texto_requisito">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Se responde con</label>
+            <select class="form-select" [(ngModel)]="r.tipo_respuesta">
+              <option *ngFor="let t of tiposRespuesta" [ngValue]="t.valor">{{ t.texto }}</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label">Tabla</label>
+            <select class="form-select" [(ngModel)]="r.id_plantilla" [disabled]="r.tipo_respuesta !== 'tabla'">
+              <option [ngValue]="null">Ninguna</option>
+              <option *ngFor="let p of plantillas" [ngValue]="p.id">{{ p.titulo }}</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-1 text-end">
+            <button type="button" class="btn-icono" title="Subir" (click)="moverLiteral(i, -1)">▲</button>
+            <button type="button" class="btn-icono" title="Bajar" (click)="moverLiteral(i, 1)">▼</button>
+            <button type="button" class="btn-icono text-danger" title="Quitar" (click)="quitarLiteral(i)">✕</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline-primary" (click)="agregarLiteral()">+ Agregar literal</button>
+    </div>
+  </div>
+
+  <div class="container mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6"><button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button></div>
+      <div class="col-sm-6"><button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button></div>
+    </div>
+  </div>
+</div>

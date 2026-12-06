@@ -1,0 +1,40 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/asg-base-conocimiento.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="tipo" class="form-label">Tipo <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="tipo" [(ngModel)]="model.tipo">
+          <option *ngFor="let t of tipos" [ngValue]="t.codigo">{{ t.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-2 mb-3">
+        <label for="anio" class="form-label">Año</label>
+        <input class="form-control form-control-lg" type="number" id="anio" [(ngModel)]="model.anio">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="titulo" class="form-label">Título <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="titulo" [(ngModel)]="model.titulo">
+      </div>
+      <div class="col-12 mb-3">
+        <label for="archivo" class="form-label">Archivo (PDF, Word o texto) <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="file" id="archivo" accept=".pdf,.docx,.txt,.md" (change)="alEscogerArchivo($event)">
+        <small class="form-text text-muted" *ngIf="leyendo">{{ progreso }}</small>
+        <small class="form-text text-success" *ngIf="textoPdf">Se leyeron {{ textoPdf.length | numeroCo }} caracteres del PDF.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-2 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" [disabled]="leyendo || guardando" (click)="guardar()">{{ guardando ? 'Guardando...' : 'Grabar' }}</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

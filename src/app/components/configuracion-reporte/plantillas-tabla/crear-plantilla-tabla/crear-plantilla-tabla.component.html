@@ -1,0 +1,152 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/asg-plantillas.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="bloque">
+      <h5>Datos de la tabla</h5>
+      <div class="row">
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="codigo">Código <span class="text-danger">*</span></label>
+          <input class="form-control form-control-lg" id="codigo" [(ngModel)]="model.codigo">
+          <small class="text-muted">Se usa en la plantilla de Excel</small>
+        </div>
+        <div class="col-md-9 mb-3">
+          <label class="form-label" for="titulo">Título <span class="text-danger">*</span></label>
+          <input class="form-control form-control-lg" id="titulo" [(ngModel)]="model.titulo">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="indicador">Indicador <span class="text-danger">*</span></label>
+          <select class="form-select form-select-lg" id="indicador" [(ngModel)]="model.id_indicador">
+            <option [ngValue]="null">Selecciona...</option>
+            <option *ngFor="let i of indicadores" [ngValue]="i.id">{{ i.codigo }} · {{ i.nombre }}</option>
+          </select>
+          <small class="text-muted">La tabla la diligencia el área responsable del indicador</small>
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="unidad">Unidad</label>
+          <input class="form-control form-control-lg" id="unidad" [(ngModel)]="model.unidad">
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="decimales">Decimales</label>
+          <input class="form-control form-control-lg" id="decimales" inputmode="numeric" [(ngModel)]="model.decimales">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="eje">Dónde van los años</label>
+          <select class="form-select form-select-lg" id="eje" [(ngModel)]="model.eje_anios">
+            <option *ngFor="let e of ejes" [ngValue]="e.valor">{{ e.texto }}</option>
+          </select>
+        </div>
+        <div class="col-md-3 mb-3" *ngIf="model.eje_anios !== 'ninguno'">
+          <label class="form-label" for="cantidad">Años que se muestran</label>
+          <input class="form-control form-control-lg" id="cantidad" inputmode="numeric" [(ngModel)]="model.cantidad_anios">
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label" for="orden">Orden en el informe</label>
+          <input class="form-control form-control-lg" id="orden" inputmode="numeric" [(ngModel)]="model.orden">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="alerta">Avisar si cambia más de (%)</label>
+          <input class="form-control form-control-lg" id="alerta" inputmode="decimal" [(ngModel)]="model.porcentaje_alerta_variacion">
+          <small class="text-muted">Frente al año anterior</small>
+        </div>
+        <div class="col-md-4 mb-3 d-flex align-items-center">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="tf" [(ngModel)]="model.totaliza_filas" [disabled]="model.eje_anios === 'filas'">
+            <label class="form-check-label" for="tf">Columna de total (suma de cada fila)</label>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3 d-flex align-items-center">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="tc" [(ngModel)]="model.totaliza_columnas">
+            <label class="form-check-label" for="tc">Fila de total (suma de cada columna)</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="ia">Instrucciones para la IA</label>
+          <textarea class="form-control" id="ia" rows="3" [(ngModel)]="model.instrucciones_ia"></textarea>
+          <small class="text-muted">Qué debe destacar el texto que acompaña esta tabla en el informe</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div [class.col-lg-6]="usaFilas && usaColumnas" class="col-12" *ngIf="usaFilas">
+        <div class="bloque">
+          <h5>Filas</h5>
+          <ng-container *ngTemplateOutlet="editorLista; context: { $implicit: model.filas }"></ng-container>
+          <label class="form-label mt-3 pegar">Pegar varias filas (una por renglón)</label>
+          <textarea class="form-control pegar" rows="3" [(ngModel)]="textoPegarFilas"></textarea>
+          <button type="button" class="btn btn-sm btn-outline-secondary mt-2" (click)="pegarFilas()" [disabled]="!textoPegarFilas.trim()">Agregar las filas pegadas</button>
+        </div>
+      </div>
+      <div [class.col-lg-6]="usaFilas && usaColumnas" class="col-12" *ngIf="usaColumnas">
+        <div class="bloque">
+          <h5>Columnas</h5>
+          <ng-container *ngTemplateOutlet="editorLista; context: { $implicit: model.columnas }"></ng-container>
+          <label class="form-label mt-3 pegar">Pegar varias columnas (una por renglón)</label>
+          <textarea class="form-control pegar" rows="3" [(ngModel)]="textoPegarColumnas"></textarea>
+          <button type="button" class="btn btn-sm btn-outline-secondary mt-2" (click)="pegarColumnas()" [disabled]="!textoPegarColumnas.trim()">Agregar las columnas pegadas</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <h5>Así se verá la tabla</h5>
+      <div class="vista-previa">
+        <table class="table table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>{{ model.eje_anios === 'filas' ? 'Año' : '' }}</th>
+              <ng-container *ngIf="model.eje_anios === 'columnas'"><th *ngFor="let a of aniosEjemplo">{{ a }}</th></ng-container>
+              <ng-container *ngIf="model.eje_anios !== 'columnas'"><th *ngFor="let c of model.columnas">{{ c.etiqueta }}</th></ng-container>
+              <th *ngIf="model.totaliza_filas && model.eje_anios !== 'filas'">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="model.eje_anios !== 'filas'">
+              <tr *ngFor="let f of model.filas">
+                <td>{{ f.etiqueta }}</td>
+                <td class="celda" *ngFor="let x of (model.eje_anios === 'columnas' ? aniosEjemplo : model.columnas)"></td>
+                <td *ngIf="model.totaliza_filas"></td>
+              </tr>
+            </ng-container>
+            <ng-container *ngIf="model.eje_anios === 'filas'">
+              <tr *ngFor="let a of aniosEjemplo">
+                <td>{{ a }}</td>
+                <td class="celda" *ngFor="let c of model.columnas"></td>
+              </tr>
+            </ng-container>
+            <tr *ngIf="model.totaliza_columnas"><td><strong>Total</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6"><button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button></div>
+      <div class="col-sm-6"><button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button></div>
+    </div>
+  </div>
+</div>
+
+<ng-template #editorLista let-lista>
+  <div class="literal" *ngFor="let item of lista; let i = index">
+    <div class="row g-2 align-items-center">
+      <div class="col-7">
+        <input class="form-control" [(ngModel)]="item.etiqueta" (blur)="sugerirCodigo(item)" aria-label="Etiqueta" title="Etiqueta">
+      </div>
+      <div class="col-3">
+        <input class="form-control" [(ngModel)]="item.codigo" aria-label="Código" title="Código">
+      </div>
+      <div class="col-2 text-end text-nowrap">
+        <button type="button" class="btn-icono" title="Subir" (click)="mover(lista, i, -1)">▲</button>
+        <button type="button" class="btn-icono" title="Bajar" (click)="mover(lista, i, 1)">▼</button>
+        <button type="button" class="btn-icono text-danger" title="Quitar" (click)="quitar(lista, i)">✕</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="btn btn-outline-primary btn-sm" (click)="agregar(lista)">+ Agregar</button>
+</ng-template>

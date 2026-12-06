@@ -1,0 +1,245 @@
+// Colores del cliente: los estilos usan variables CSS con el morado de
+// GeoASG como respaldo, por ejemplo var(--color-principal, #667eea).
+// AparienciaService las define cuando el cliente configura sus colores
+// (--color-principal, --color-acento, --color-principal-suave,
+// --color-principal-linea, --color-principal-fondo y el primario de
+// Bootstrap --mo-primary). Sin configuracion no existen y se ve el morado.
+// Por eso a un color de marca no se le aplican funciones de Sass (rgba,
+// darken): las transparencias van con color-mix.
+
+// Variable overrides first
+$primary: #667eea;
+$enable-shadows: true;
+$prefix: "mo-";
+
+// Then import Bootstrap
+@import "../node_modules/bootstrap/scss/bootstrap";
+@import "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css";
+@import 'https://fonts.googleapis.com/css2?family=Tektur:wght@300;400;500;600;700;800;900&display=swap';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@font-face {
+    font-family: "Material Design Icons";
+    src: url("/assets/fonts/materialize/materialdesignicons/materialdesignicons-webfont.eot?v=7.4.47");
+    src: url("/assets/fonts/materialize/materialdesignicons/materialdesignicons-webfont.eot?#iefix&v=7.4.47") format("embedded-opentype"), url("/assets/fonts/materialize/materialdesignicons/materialdesignicons-webfont.woff2?v=7.4.47") format("woff2"), url("/assets/fonts/materialize/materialdesignicons/materialdesignicons-webfont.woff?v=7.4.47") format("woff"), url("/assets/fonts/materialize/materialdesignicons/materialdesignicons-webfont.ttf?v=7.4.47") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+$black: #000000;
+$cornflower-lilac: #ffaea9;
+$salmon: #ff7b73;
+$white: #ffffff;
+$your-pink: #ffcccc;
+
+/* You can add global styles to this file, and also import other style files */
+body {
+    background-color: #f4f5fb;
+    padding: 0;
+    margin: 0;
+    /*background-image: url('/assets/images/body-bg.jpg');
+    background-repeat: repeat;
+    background-size: auto;*/
+}
+
+.letra-robot {
+    // font-family: 'Tektur', sans-serif;
+    font-family: 'Material Design Icons', sans-serif;
+}
+
+.letra-color-lumen {
+    color: var(--color-principal, #667eea);
+}
+
+.letra-color-negro {
+    color: #000000;
+}
+
+.modulo {
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 100vh;
+    overflow: hidden;
+    background-image: url('/assets/images/body-bg.jpg');
+}
+
+.lista-seleccionable {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    display: block;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-weight: 500;
+    // margin-left: 20px;
+    // margin-right: 20px;
+    // font-family: 'Tektur', sans-serif;
+    font-family: 'Material Design Icons', sans-serif;
+    font-size: 20px;
+    width: 100%;
+    overflow: hidden;
+    overflow-x: auto;
+
+    .item-lista {
+        width: 100%;
+        padding: 10px;
+
+        &:hover {
+            cursor: pointer;
+            background-color: color-mix(in srgb, var(--color-principal, #667eea) 95%, transparent);
+        }
+    }
+
+}
+
+.lista-no-seleccionable {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    display: block;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-weight: 100;
+    // margin-left: 20px;
+    // margin-right: 20px;
+    // font-family: 'Tektur', sans-serif;
+    font-family: 'Material Design Icons', sans-serif;
+    font-size: 20px;
+    width: 100%;
+    overflow: hidden;
+    overflow-x: auto;
+    text-align: justify;
+
+    .item-lista {
+        width: 100%;
+        padding: 10px;
+
+        &:hover {
+            cursor: pointer;
+            background-color: color-mix(in srgb, var(--color-principal, #667eea) 20%, transparent);
+        }
+    }
+
+}
+
+.ficha {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    display: block;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-weight: 500;
+    font-family: 'Material Design Icons', sans-serif;
+    font-size: 20px;
+    width: 100%;
+    overflow: hidden;
+    overflow-x: auto;
+
+    &:hover {
+        cursor: pointer;
+        background-color: color-mix(in srgb, var(--color-principal, #667eea) 95%, transparent);
+    }
+}
+
+.ficha-seleccionada {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    display: block;
+    border-radius: 5px;
+    background-color: coral;
+    font-weight: 500;
+    // margin-left: 20px;
+    // margin-right: 20px;
+    // font-family: 'Tektur', sans-serif;
+    font-family: 'Material Design Icons', sans-serif;
+    font-size: 20px;
+    width: 100%;
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.ficha-sin-seleccion {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    display: block;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-weight: 500;
+    font-family: 'Material Design Icons', sans-serif;
+    font-size: 20px;
+    width: 100%;
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.miga-de-pan {
+    background-color: #f2f2f2;
+    padding-left: 20px;
+    margin: 0;
+    width: 100%;
+    padding-top: 5px;
+    padding-bottom: 1px;
+}
+
+.item-link {
+    color: #333333;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.panel-formulario {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-family: 'Material Design Icons', sans-serif;
+    font-size: 20px;
+    overflow: hidden;
+    overflow-x: auto;
+    height: auto;
+}
+
+.panel-formulario-sm {
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.125em 0.3125em rgba(0, 0, 0, 0.3);
+    display: block;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-weight: 500;
+    margin-left: 20px;
+    margin-right: 20px;
+    font-family: 'Tektur', sans-serif;
+    font-size: 20px;
+    height: auto;
+
+    .row {
+        width: 100% !important;
+        margin: 0 !important;
+        word-break: break-all;
+    }
+}
+
+.is-invalid {
+    border-color: red;
+    /* Pone el borde del control en rojo */
+}
+
+.text-danger {
+    color: red;
+    /* Coloca el texto de error en rojo */
+}
+
+.disabled-container input,
+.disabled-container select,
+.disabled-container textarea,
+.disabled-container button {
+    pointer-events: none;
+    /* Deshabilita los eventos de los controles */
+    background-color: #e9ecef;
+    /* Cambia el fondo para indicar que están deshabilitados */
+    opacity: 0.5;
+}

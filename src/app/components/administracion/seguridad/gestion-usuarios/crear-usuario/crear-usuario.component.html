@@ -1,0 +1,104 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/usuarios.png'"></app-header>
+
+  <div class="container mt-5">
+    <h5 class="titulo-bloque">Persona</h5>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="tipo">Tipo de documento <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="tipo" [(ngModel)]="model.id_tipo_identificacion" [disabled]="accion !== 'crear'">
+          <option *ngFor="let t of tiposIdentificacion" [ngValue]="t.id">{{ t.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-8 mb-3">
+        <label class="form-label" for="documento">Número de documento <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" id="documento" inputmode="numeric" [(ngModel)]="model.numero_identificacion"
+          [disabled]="accion !== 'crear'" [ngClass]="{ 'is-invalid': submitted && !model.numero_identificacion }">
+        <small class="text-muted">Es el usuario con el que entra a GeoASG</small>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="pn">Primer nombre <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" id="pn" [(ngModel)]="model.primer_nombre" [ngClass]="{ 'is-invalid': submitted && !model.primer_nombre }">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="sn">Segundo nombre</label>
+        <input class="form-control form-control-lg" id="sn" [(ngModel)]="model.segundo_nombre">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="pa">Primer apellido <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" id="pa" [(ngModel)]="model.primer_apellido" [ngClass]="{ 'is-invalid': submitted && !model.primer_apellido }">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="sa">Segundo apellido</label>
+        <input class="form-control form-control-lg" id="sa" [(ngModel)]="model.segundo_apellido">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="genero">Género</label>
+        <select class="form-select form-select-lg" id="genero" [(ngModel)]="model.id_genero">
+          <option [ngValue]="null">Selecciona...</option>
+          <option *ngFor="let g of generos" [ngValue]="g.id">{{ g.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="telefono">Teléfono</label>
+        <input class="form-control form-control-lg" id="telefono" inputmode="tel" [(ngModel)]="model.telefono">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label class="form-label" for="correo">Correo <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" id="correo" type="email" [(ngModel)]="model.correo_electronico"
+          [ngClass]="{ 'is-invalid': submitted && !model.correo_electronico }">
+      </div>
+    </div>
+
+    <h5 class="titulo-bloque mt-3">Acceso</h5>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="clave">Clave <span class="text-danger" *ngIf="accion === 'crear'">*</span></label>
+        <div class="input-group">
+          <input class="form-control form-control-lg" id="clave" [type]="verClave ? 'text' : 'password'" autocomplete="new-password" [(ngModel)]="model.clave">
+          <button type="button" class="btn btn-outline-secondary" (click)="verClave = !verClave" tabindex="-1">👁️</button>
+        </div>
+        <small class="text-muted" *ngIf="accion !== 'crear'">Déjala vacía para no cambiarla</small>
+      </div>
+      <div class="col-md-3 mb-3 d-flex align-items-center">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="activo" [(ngModel)]="model.activo">
+          <label class="form-check-label" for="activo">Activo</label>
+        </div>
+      </div>
+      <div class="col-md-3 mb-3 d-flex align-items-center" *ngIf="esSuperAdmin">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="super" [(ngModel)]="model.super_admin">
+          <label class="form-check-label" for="super">Super administrador</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <h5 class="titulo-bloque">Roles</h5>
+        <div class="form-check mb-2" *ngFor="let r of roles">
+          <input class="form-check-input" type="checkbox" [id]="'rol-' + r.id" [(ngModel)]="r.seleccionado">
+          <label class="form-check-label" [for]="'rol-' + r.id">{{ r.nombre }}</label>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <h5 class="titulo-bloque">Áreas</h5>
+        <small class="text-muted d-block mb-2">Las áreas definen qué tablas diligencia y aprueba</small>
+        <div class="form-check mb-2" *ngFor="let a of areas">
+          <input class="form-check-input" type="checkbox" [id]="'area-' + a.id" [checked]="tieneArea(a.id)"
+            (change)="alternarArea(a.id, $any($event.target).checked)">
+          <label class="form-check-label" [for]="'area-' + a.id">{{ a.nombre }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6"><button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button></div>
+      <div class="col-sm-6"><button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button></div>
+    </div>
+  </div>
+</div>

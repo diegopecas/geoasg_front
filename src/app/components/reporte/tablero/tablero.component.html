@@ -1,0 +1,44 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"></app-header>
+
+  <div class="barra-superior">
+    <input class="form-control buscar-tablero" type="search" placeholder="Buscar indicador o área" [(ngModel)]="buscar" (ngModelChange)="filtrar()">
+    <div class="resumen-estados">
+      <span class="chip-estado">Indicadores <strong>{{ filtrados.length }}</strong></span>
+    </div>
+  </div>
+
+  <div class="tarjeta" *ngIf="indicadores.length === 0">
+    <p class="mb-0 texto-ayuda">No hay indicadores configurados. Se definen en Configuración del reporte, opción Indicadores clave.</p>
+  </div>
+
+  <div class="grilla-kpi">
+    <div class="kpi-tablero" *ngFor="let k of filtrados" [class.activo]="seleccionado === k" [style.border-left-color]="color(k)" (click)="seleccionar(k)" role="button">
+      <span class="kpi-nombre">{{ k.nombre }}</span>
+      <span class="kpi-valor" *ngIf="k.ultimo_valor !== null">{{ k.ultimo_valor | numeroCo:('1.0-' + k.decimales) }} <small>{{ k.unidad }}</small></span>
+      <span class="kpi-valor sin-dato" *ngIf="k.ultimo_valor === null">Sin datos aprobados</span>
+      <span class="kpi-variacion" *ngIf="k.variacion !== null" [style.color]="color(k)">
+        {{ k.variacion > 0 ? '▲' : (k.variacion < 0 ? '▼' : '=') }} {{ (k.variacion < 0 ? -k.variacion : k.variacion) | numeroCo:'1.0-1' }}% frente a {{ k.anterior_anio }}
+      </span>
+      <div class="kpi-mini"><canvas #mini></canvas></div>
+      <span class="kpi-nota">{{ k.ultimo_anio }}<span *ngIf="k.pendiente_actual"> · {{ anioActual }} aún sin aprobar</span></span>
+    </div>
+  </div>
+
+  <div class="tarjeta detalle-kpi" *ngIf="seleccionado">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div>
+        <h5 class="mb-1">{{ seleccionado.nombre }} <small class="text-muted">({{ seleccionado.unidad }})</small></h5>
+        <p class="texto-ayuda mb-0">{{ seleccionado.descripcion || seleccionado.tabla }}<span *ngIf="seleccionado.area"> · {{ seleccionado.area }}</span></p>
+      </div>
+      <div class="texto-ayuda" *ngIf="seleccionado.meta !== null">Meta {{ seleccionado.anio_meta }}: <strong>{{ seleccionado.meta | numeroCo:('1.0-' + seleccionado.decimales) }} {{ seleccionado.unidad }}</strong></div>
+    </div>
+    <div class="grafica-detalle"><canvas #detalle></canvas></div>
+    <div class="tabla-anios">
+      <div class="anio" *ngFor="let p of seleccionado.serie">
+        <span>{{ p.anio }}</span>
+        <strong>{{ p.valor | numeroCo:('1.0-' + seleccionado.decimales) }}</strong>
+      </div>
+    </div>
+  </div>
+</div>

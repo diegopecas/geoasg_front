@@ -1,0 +1,55 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/configuracion-reporte'" [regresar]="'/configuracion-reporte'"
+    [iconoTitulo]="'/assets/images/asg-cargue-historico.png'"></app-header>
+
+  <div class="tarjeta mt-4">
+    <h5>1. Descarga la plantilla</h5>
+    <p class="texto-ayuda">Una hoja por cada tabla del informe ({{ estructura.length }} tablas), con los años que escojas.</p>
+    <div class="row g-2 align-items-end">
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="desde">Desde el año</label>
+        <input class="form-control" id="desde" inputmode="numeric" [(ngModel)]="anioDesde">
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label" for="hasta">Hasta el año</label>
+        <input class="form-control" id="hasta" inputmode="numeric" [(ngModel)]="anioHasta">
+      </div>
+      <div class="col-12 col-md-4">
+        <button class="btn btn-geo w-100" (click)="descargarPlantilla()" [disabled]="estructura.length === 0">⬇ Descargar plantilla de Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h5>2. Sube el archivo diligenciado</h5>
+    <label class="btn btn-outline-primary">
+      📤 Escoger archivo
+      <input type="file" hidden accept=".xlsx,.xls" (change)="alEscogerArchivo($event)" />
+    </label>
+    <span class="ms-2" *ngIf="nombreArchivo">{{ nombreArchivo }} · {{ valores.length }} valores leídos</span>
+  </div>
+
+  <div class="tarjeta" *ngIf="resultado">
+    <h5>3. Revisa y aplica</h5>
+    <app-tablas *ngIf="resumenTabla.length > 0" [titulos]="titulosResumen" [datos]="resumenTabla" [exportarExcel]="false"></app-tablas>
+
+    <div class="alert alert-danger" *ngIf="resultado.errores.length > 0">
+      <strong>Errores ({{ resultado.errores.length }}). Corrige el archivo y súbelo de nuevo:</strong>
+      <ul class="mb-0 mt-1"><li *ngFor="let e of resultado.errores">{{ e }}</li></ul>
+    </div>
+    <div class="alert alert-warning" *ngIf="resultado.advertencias.length > 0">
+      <strong>Advertencias ({{ resultado.advertencias.length }}). Revisa que sean correctas:</strong>
+      <ul class="mb-0 mt-1"><li *ngFor="let a of resultado.advertencias">{{ a }}</li></ul>
+    </div>
+    <div class="alert alert-success" *ngIf="resultado.errores.length === 0 && resultado.advertencias.length === 0">
+      El archivo está bien.
+    </div>
+
+    <button class="btn btn-geo btn-lg" [disabled]="resultado.errores.length > 0" (click)="aplicar()">Aplicar cargue</button>
+  </div>
+
+  <div class="tarjeta" *ngIf="cargues.length > 0">
+    <h5>Cargues anteriores</h5>
+    <app-tablas [titulos]="titulosCargues" [datos]="cargues" [exportarExcel]="false"></app-tablas>
+  </div>
+</div>

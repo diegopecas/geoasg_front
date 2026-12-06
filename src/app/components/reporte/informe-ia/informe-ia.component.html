@@ -1,0 +1,55 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-informe-ia.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-outline-secondary" [disabled]="!!generando || sinGenerar === 0" (click)="generar()">
+        {{ generando === 'todos' ? 'Generando...' : '🤖 Generar los que faltan (' + sinGenerar + ')' }}
+      </button>
+      <button class="btn btn-geo" [disabled]="descargando || capitulos.length === 0" (click)="documento('docx')">📄 Word</button>
+      <button class="btn btn-geo" [disabled]="descargando || capitulos.length === 0" (click)="documento('pdf')">📕 PDF</button>
+    </div>
+  </div>
+
+  <div class="tarjeta" *ngIf="periodo">
+    <p class="mb-1">{{ revisados }} de {{ capitulos.length }} capítulos revisados.</p>
+    <p class="texto-ayuda mb-0">La IA redacta con las tablas aprobadas del capítulo, sus textos y la base de conocimiento (informes de años anteriores y guía de estilo). Una persona ajusta el texto y lo marca como revisado. La estructura se arma en Configuración del reporte, opción Capítulos del informe.</p>
+  </div>
+
+  <div class="tarjeta" *ngIf="periodo && capitulos.length === 0">
+    <p class="mb-0 texto-ayuda">No hay capítulos configurados.</p>
+  </div>
+
+  <div class="tarjeta capitulo" *ngFor="let c of capitulos" [class.abierto]="abierto === c.id_capitulo">
+    <div class="capitulo-cabecera" (click)="alternar(c)" role="button">
+      <span class="capitulo-orden">{{ c.orden }}</span>
+      <div class="flex-grow-1">
+        <strong>{{ c.titulo }}</strong>
+        <div class="texto-ayuda">{{ c.tablas_aprobadas }} de {{ c.tablas }} tablas aprobadas<span *ngIf="c.revisado_por"> · revisó {{ c.revisado_por }}</span></div>
+      </div>
+      <span class="estado" [ngClass]="c.estado === 'revisado' ? 'aprobada' : (c.estado === 'borrador' ? 'en_revision' : 'sin_iniciar')">{{ c.estado_texto }}</span>
+      <i class="fas" [ngClass]="abierto === c.id_capitulo ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+    </div>
+
+    <div class="capitulo-cuerpo" *ngIf="abierto === c.id_capitulo">
+      <textarea class="form-control" rows="14" [(ngModel)]="c.texto" placeholder="Genera el borrador con la IA o escribe el texto"></textarea>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2">
+        <small class="texto-ayuda">{{ palabras(c.texto) }} palabras</small>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-outline-secondary btn-sm" *ngIf="c.texto_ia && c.texto !== c.texto_ia" (click)="usarTextoIa(c)">Volver al texto de la IA</button>
+          <button class="btn btn-outline-secondary btn-sm" [disabled]="!!generando" (click)="generar(c)">{{ generando === c.id_capitulo ? 'Generando...' : '🤖 Generar con IA' }}</button>
+          <button class="btn btn-outline-primary btn-sm" (click)="guardar(c, false)">Guardar</button>
+          <button class="btn btn-geo btn-sm" [disabled]="!c.texto?.trim()" (click)="guardar(c, true)">✔ Marcar revisado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tarjeta mt-4" *ngIf="documentos.length > 0">
+    <h5>Documentos generados</h5>
+    <app-tablas [titulos]="titulosDocumentos" [datos]="documentos" [acciones]="accionesDocumentos" [exportarExcel]="false"
+      (clicAccion)="clicDocumento($event)"></app-tablas>
+  </div>
+</div>

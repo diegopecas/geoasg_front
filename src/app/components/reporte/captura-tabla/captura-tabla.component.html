@@ -1,0 +1,177 @@
+<div class="modulo" *ngIf="datos">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/asg-mis-tablas.png'"></app-header>
+
+  <!-- Encabezado de la tabla -->
+  <div class="tarjeta mt-4 encabezado-tabla">
+    <div>
+      <div class="indicador">{{ datos.plantilla.indicador_codigo }} · {{ datos.area }}</div>
+      <div class="detalle">
+        Periodo {{ datos.periodo.anio }}
+        <span *ngIf="datos.plantilla.unidad"> · Unidad: {{ datos.plantilla.unidad }}</span>
+        <span *ngIf="datos.captura?.origen === 'cargue_historico'"> · Cargada desde el histórico</span>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <span class="estado {{ datos.captura?.estado || 'sin_iniciar' }}">{{ datos.captura?.estado_texto || 'Sin iniciar' }}</span>
+      <span class="texto-ayuda" *ngIf="datos.captura?.nivel">En {{ datos.captura.nivel }}</span>
+    </div>
+  </div>
+
+  <!-- Pestañas -->
+  <ul class="nav pestanas">
+    <li><button [class.activa]="pestana === 'tabla'" (click)="pestana = 'tabla'">🧮 Tabla</button></li>
+    <li><button [class.activa]="pestana === 'narrativa'" (click)="pestana = 'narrativa'">✨ Texto del informe</button></li>
+    <li><button [class.activa]="pestana === 'soportes'" (click)="pestana = 'soportes'">📎 Soportes <span *ngIf="adjuntos.length">({{ adjuntos.length }})</span></button></li>
+    <li><button [class.activa]="pestana === 'historial'" (click)="pestana = 'historial'">🕑 Historial</button></li>
+  </ul>
+
+  <!-- ===== TABLA ===== -->
+  <ng-container *ngIf="pestana === 'tabla'">
+    <p class="texto-ayuda mx-4 mb-2" *ngIf="puedeEditar">
+      Escribe o pega desde Excel en las celdas del {{ anioPeriodo }}. Los años anteriores se muestran para comparar y no se editan.
+    </p>
+    <p class="texto-ayuda mx-4 mb-2" *ngIf="!puedeEditar">
+      Tabla de solo lectura en su estado actual.
+    </p>
+
+    <div class="grilla-contenedor" appArrastrarScroll>
+      <table class="grilla">
+        <thead>
+          <tr>
+            <th class="esquina">{{ datos.plantilla.eje_anios === 'filas' ? 'Año' : '' }}</th>
+            <th *ngFor="let c of columnas" [class.anio-actual]="c.anio === anioPeriodo">{{ c.etiqueta }}</th>
+            <th *ngIf="muestraColumnaTotal" class="total">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of filas; let i = index">
+            <th class="etiqueta-fila" [class.anio-actual]="f.anio === anioPeriodo">{{ f.etiqueta }}</th>
+            <td *ngFor="let c of columnas; let j = index"
+                [class.editable]="esEditable(f, c) && puedeEditar"
+                [class.bloqueada]="!esEditable(f, c)"
+                [class.alerta]="tieneAlerta(f, c)"
+                [class.invalida]="esInvalida(f, c)"
+                [title]="tieneAlerta(f, c) ? textoAlerta(f, c) : ''">
+              <input *ngIf="esEditable(f, c) && puedeEditar; else soloLectura"
+                     [id]="idCelda(i, j)"
+                     class="celda-input"
+                     inputmode="decimal"
+                     autocomplete="off"
+                     [(ngModel)]="edicion[claveCelda(f, c)]"
+                     (ngModelChange)="alEscribir()"
+                     (keydown)="alTecla($event, i, j)"
+                     (paste)="alPegar($event, i, j)"
+                     (focus)="$any($event.target).select()" />
+              <ng-template #soloLectura>{{ formato(valorCelda(f, c)) }}</ng-template>
+              <span class="marca-alerta" *ngIf="tieneAlerta(f, c)">⚠</span>
+            </td>
+            <td *ngIf="muestraColumnaTotal" class="total">{{ formato(totalFila(f)) }}</td>
+          </tr>
+          <tr *ngIf="muestraFilaTotal" class="fila-total">
+            <th class="etiqueta-fila">Total</th>
+            <td *ngFor="let c of columnas" class="total">{{ formato(totalColumna(c)) }}</td>
+            <td *ngIf="muestraColumnaTotal" class="total">{{ formato(totalGeneral()) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tarjeta mt-3 alertas" *ngIf="alertas.length > 0">
+      <h5>⚠ Datos que cambian mucho frente al año anterior</h5>
+      <ul class="mb-1">
+        <li *ngFor="let a of alertas"><strong>{{ a.celda }}:</strong> {{ a.texto }}</li>
+      </ul>
+      <p class="texto-ayuda mb-0">Si el dato es correcto, explica la razón en la nota del área para que los revisores la vean.</p>
+    </div>
+
+    <div class="tarjeta mt-3">
+      <h5>Nota del área</h5>
+      <textarea class="form-control" rows="3" [(ngModel)]="notaArea" (ngModelChange)="alEscribir()" [disabled]="!puedeEditar"
+        aria-label="Nota del área"></textarea>
+      <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+        <small class="texto-ayuda">Explica cambios importantes, supuestos o la fuente de los datos.</small>
+        <button class="btn btn-sm btn-outline-secondary" *ngIf="puedeEditar" [disabled]="mejorandoNota || !notaArea.trim()" (click)="mejorarNota()">
+          {{ mejorandoNota ? 'Mejorando...' : '✨ Mejorar redacción' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="acciones-pie">
+      <button class="btn btn-lg btn-secondary" (click)="volver()">Volver</button>
+      <ng-container *ngIf="puedeEditar">
+        <button class="btn btn-lg btn-warning" (click)="guardar()">Guardar</button>
+        <button class="btn btn-lg btn-geo" (click)="enviar()">Enviar a revisión</button>
+      </ng-container>
+      <ng-container *ngIf="datos.puede_aprobar">
+        <button class="btn btn-lg btn-outline-danger" (click)="devolver()">↩ Devolver</button>
+        <button class="btn btn-lg btn-geo" (click)="aprobar()">✔ Aprobar</button>
+      </ng-container>
+    </div>
+  </ng-container>
+
+  <!-- ===== TEXTO DEL INFORME ===== -->
+  <ng-container *ngIf="pestana === 'narrativa'">
+    <div class="tarjeta mt-3">
+      <h5>Borrador de la IA</h5>
+      <p class="texto-ayuda">La IA redacta solo con las cifras guardadas de esta tabla y las instrucciones de la plantilla. Una persona revisa el texto antes de que vaya al informe.</p>
+      <div class="borrador-ia" *ngIf="datos.captura?.narrativa_ia">{{ datos.captura.narrativa_ia }}</div>
+      <p class="texto-ayuda" *ngIf="!datos.captura?.narrativa_ia">Aún no hay borrador.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-geo" *ngIf="datos.puede_narrativa" [disabled]="generandoIa" (click)="generarNarrativa()">
+          {{ generandoIa ? 'Redactando...' : (datos.captura?.narrativa_ia ? '✨ Generar otra versión' : '✨ Generar con IA') }}
+        </button>
+        <button class="btn btn-outline-secondary" *ngIf="datos.puede_narrativa && datos.captura?.narrativa_ia" (click)="usarBorradorIa()">Copiar al texto final</button>
+      </div>
+    </div>
+    <div class="tarjeta">
+      <h5>Texto final para el informe</h5>
+      <textarea class="form-control" rows="7" [(ngModel)]="narrativaFinal" [disabled]="!datos.puede_narrativa || !datos.captura"
+        aria-label="Texto final"></textarea>
+      <div class="mt-2" *ngIf="datos.puede_narrativa && datos.captura">
+        <button class="btn btn-warning" (click)="guardarNarrativa()">Guardar texto</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ===== SOPORTES ===== -->
+  <ng-container *ngIf="pestana === 'soportes'">
+    <div class="tarjeta mt-3">
+      <h5>Soportes de la tabla</h5>
+      <div class="lista-soportes" *ngIf="adjuntos.length > 0">
+        <div class="soporte" *ngFor="let a of adjuntos">
+          <div>
+            <a href="" (click)="$event.preventDefault(); descargarAdjunto(a)">{{ a.nombre_archivo }}</a>
+            <div class="texto-ayuda">{{ a.usuario }} · {{ a.fecha }}</div>
+          </div>
+          <button class="btn btn-sm btn-outline-danger" *ngIf="puedeEditar" (click)="quitarAdjunto(a)">Quitar</button>
+        </div>
+      </div>
+      <p class="texto-ayuda" *ngIf="adjuntos.length === 0">No hay soportes.</p>
+      <label class="btn btn-outline-primary mt-2" *ngIf="puedeEditar">
+        📎 Adjuntar archivo
+        <input type="file" hidden accept=".pdf,.xlsx,.xls,.csv,.docx,.doc,.png,.jpg,.jpeg" (change)="subirAdjunto($event)" />
+      </label>
+      <p class="texto-ayuda mt-2 mb-0">PDF, Excel, Word o imágenes de hasta 15 MB.</p>
+    </div>
+  </ng-container>
+
+  <!-- ===== HISTORIAL ===== -->
+  <ng-container *ngIf="pestana === 'historial'">
+    <div class="tarjeta mt-3">
+      <h5>Historial</h5>
+      <p class="texto-ayuda" *ngIf="historial.length === 0">Sin movimientos.</p>
+      <div class="linea-tiempo">
+        <div class="evento" *ngFor="let h of historial" [ngClass]="h.accion">
+          <div class="punto"></div>
+          <div class="contenido">
+            <div class="titulo-evento"><strong>{{ h.accion_texto }}</strong><span *ngIf="h.nivel"> · {{ h.nivel }}</span></div>
+            <div class="texto-ayuda">{{ h.usuario }} · {{ h.fecha }}</div>
+            <div class="observacion" *ngIf="h.observacion">{{ h.observacion }}</div>
+            <div class="texto-ayuda detalle-cambios" *ngIf="detalleTexto(h)">{{ detalleTexto(h) }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

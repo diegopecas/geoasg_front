@@ -1,0 +1,40 @@
+.bloque {
+  background: #fff;
+  border-radius: 14px;
+  border-left: 4px solid var(--color-principal, #667eea);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+
+  h5 {
+    color: var(--color-acento, #764ba2);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+}
+
+.estandar {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  height: 100%;
+
+  &.activo {
+    border-color: var(--color-principal, #667eea);
+    background: color-mix(in srgb, var(--color-principal, #667eea) 6%, white);
+  }
+}
+
+.literal {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn-icono {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  padding: 0 0.4rem;
+}

@@ -1,0 +1,208 @@
+<div class="menu-container">
+  
+  <!-- Fondo con imagen difuminada (dinámico por tenant con fallback) -->
+  <div class="background-image" [style.background-image]="'url(' + fondoUrl + ')'"></div>
+  <div class="background-overlay"></div>
+
+  <!-- Header con 3 secciones -->
+  <header class="menu-header">
+    <div class="header-content">
+      
+      <!-- Logos (izquierda) -->
+      <div class="header-logos">
+        <img [src]="logoGenialisis" alt="GeoASG" class="genialisis-logo" decoding="async" />
+        <div class="logo-divider"></div>
+        <img [src]="logoBasicoUrl" [alt]="nombreInstitucion" class="institution-logo" decoding="async" />
+      </div>
+
+      <!-- Nombre del producto (centro): siempre GeoASG; la empresa se ve en su logo -->
+      <div class="header-title">
+        <h1>GeoASG</h1>
+        <p>Reporte de sostenibilidad</p>
+      </div>
+
+      <!-- Usuario y botón salir (derecha) -->
+      <div class="header-user">
+        <span class="user-greeting" *ngIf="nombreUsuario">Hola, {{ nombreUsuario }}</span>
+        <button class="campana-button" (click)="irANotificaciones()" [title]="notificacionesSinLeer + ' avisos sin leer'">
+          <span aria-hidden="true">🔔</span>
+          <span class="campana-conteo" *ngIf="notificacionesSinLeer > 0">{{ notificacionesSinLeer > 99 ? '99+' : notificacionesSinLeer }}</span>
+        </button>
+        <button class="profile-button" (click)="irAMiPerfil()">
+          <img src="/assets/images/colaboradores.png" alt="Mi Perfil" decoding="async" />
+          <span>Mi Perfil</span>
+        </button>
+        <button class="logout-button" (click)="salir()">
+          <img src="/assets/images/salir.png" alt="Salir" decoding="async" />
+          <span>Salir</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ====== ACCESOS RÁPIDOS ====== -->
+  <section class="accesos-rapidos-section" *ngIf="accesosRapidos.length > 0">
+    <div class="accesos-rapidos-container">
+      <div class="accesos-rapidos-header">
+        <span class="accesos-rapidos-titulo">⚡ Accesos Rápidos</span>
+      </div>
+      <div class="accesos-rapidos-list">
+        <div 
+          *ngFor="let acceso of accesosRapidos" 
+          class="acceso-rapido-chip"
+          (click)="irAccesoRapido(acceso)"
+        >
+          <span class="acceso-icono">{{ acceso.icono }}</span>
+          <span class="acceso-label">{{ acceso.label }}</span>
+          <button 
+            class="acceso-pin-btn"
+            [class.fijado]="acceso.es_fijo === 1"
+            (click)="toggleFijoAcceso($event, acceso)"
+            [title]="acceso.es_fijo === 1 ? 'Desfijar' : 'Fijar'"
+          >
+            {{ acceso.es_fijo === 1 ? '📌' : '○' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ====== FIN ACCESOS RÁPIDOS ====== -->
+
+  <!-- ====== MENÚ EN ÁRBOL CON BUSCADOR ====== -->
+  <main class="menu-arbol">
+
+    <!-- Buscador -->
+    <div class="menu-buscador">
+      <span class="buscador-icono">🔍</span>
+      <input
+        type="text"
+        class="buscador-input"
+        placeholder="Buscar una opción, una tabla o una persona..."
+        [value]="terminoBusqueda"
+        (input)="onBuscar($event)"
+        (keydown)="onTeclaBuscador($event)"
+        autocomplete="off"
+        autofocus
+      />
+      <button
+        class="buscador-limpiar"
+        *ngIf="terminoBusqueda.length > 0"
+        (click)="limpiarBusqueda()"
+        title="Limpiar"
+      >✕</button>
+    </div>
+
+    <!-- ====== OPCIONES ENCONTRADAS (lista plana) ====== -->
+    <section class="opciones-resultados" *ngIf="enBusqueda && opcionesEncontradas.length > 0">
+      <div class="personas-header">
+        <span class="personas-titulo">🧭 Opciones</span>
+        <span class="personas-conteo" *ngIf="totalOpcionesEncontradas > opcionesEncontradas.length">
+          Mostrando {{ opcionesEncontradas.length }} de {{ totalOpcionesEncontradas }}
+        </span>
+      </div>
+
+      <div class="opciones-lista" #listaOpciones>
+        <div
+          class="opcion-resultado"
+          *ngFor="let opcion of opcionesEncontradas; let i = index; trackBy: trackByOpcion"
+          [class.activo]="i === indiceActivo"
+          (click)="irAOpcionEncontrada(opcion)"
+          (mouseenter)="indiceActivo = i"
+        >
+          <img *ngIf="opcion.imagen" class="opcion-icono-img" [src]="opcion.imagen" [alt]="opcion.label" loading="lazy" decoding="async" />
+          <span class="opcion-icono" *ngIf="!opcion.imagen">{{ opcion.icono }}</span>
+          <div class="opcion-textos">
+            <span class="opcion-label" [innerHTML]="resaltar(opcion.label)"></span>
+            <span class="opcion-camino" *ngIf="opcion.camino.length > 0">{{ textoCamino(opcion) }}</span>
+          </div>
+          <span class="opcion-ir">↵</span>
+        </div>
+      </div>
+    </section>
+    <!-- ====== FIN OPCIONES ENCONTRADAS ====== -->
+
+    <!-- ====== USUARIOS Y TABLAS ENCONTRADOS ====== -->
+    <section class="personas-resultados" *ngIf="registrosEncontrados.length > 0">
+      <div class="personas-header">
+        <span class="personas-titulo">🔎 Tablas y personas</span>
+      </div>
+
+      <div class="persona-card" *ngFor="let registro of registrosEncontrados; trackBy: trackByRegistro">
+        <div class="persona-header" (click)="irARegistro(registro)">
+          <div class="persona-datos">
+            <span class="persona-nombre" [innerHTML]="resaltar(registro.nombre_completo)"></span>
+            <span class="persona-documento" [innerHTML]="resaltar(registro.detalle)"></span>
+          </div>
+          <div class="persona-badges">
+            <span class="persona-badge">{{ etiquetaDeTipo(registro.tipo) }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ====== FIN USUARIOS Y TABLAS ====== -->
+
+    <!-- Mensaje sin resultados -->
+    <div class="menu-sin-resultados" *ngIf="enBusqueda && opcionesEncontradas.length === 0 && registrosEncontrados.length === 0">
+      No se encontraron opciones, tablas ni personas para "{{ terminoBusqueda }}"
+    </div>
+
+    <!-- Botón para ver el árbol completo (no se muestra mientras se busca) -->
+    <div class="menu-completo-toggle" *ngIf="!enBusqueda">
+      <button type="button" class="btn-menu-completo" (click)="alternarMenuCompleto()" [class.abierto]="mostrarMenuCompleto">
+        <span>{{ mostrarMenuCompleto ? 'Ocultar el menú' : 'Ver todo el menú' }}</span>
+        <span class="btn-menu-chevron">▾</span>
+      </button>
+    </div>
+
+    <!-- Grilla de secciones raíz (tarjetas de vidrio) -->
+    <div class="menu-secciones" *ngIf="!enBusqueda && mostrarMenuCompleto">
+      <ng-container *ngFor="let seccion of arbolVisible; trackBy: trackByNodo">
+        <div class="menu-seccion-card" [class.es-link]="!esGrupo(seccion)">
+
+          <!-- Cabecera de la sección -->
+          <div class="seccion-header" (click)="seleccionarNodo(seccion)">
+            <img *ngIf="seccion.imagen" class="seccion-icono-img" [src]="seccion.imagen" [alt]="seccion.label" loading="lazy" decoding="async" />
+            <i class="seccion-icono-fa" *ngIf="!seccion.imagen && seccion.iconoClase" [ngClass]="seccion.iconoClase"></i>
+            <span class="seccion-icono" *ngIf="!seccion.imagen && !seccion.iconoClase">{{ seccion.icono }}</span>
+            <span class="seccion-titulo" [innerHTML]="resaltar(seccion.label)"></span>
+            <span class="seccion-chevron" *ngIf="esGrupo(seccion)" [class.abierto]="estaExpandido(seccion)" (click)="clicEnChevron($event, seccion)">▸</span>
+          </div>
+
+          <!-- Hijos de la sección -->
+          <div class="seccion-hijos" *ngIf="esGrupo(seccion) && estaExpandido(seccion)">
+            <ng-container *ngTemplateOutlet="nodoTpl; context: { $implicit: seccion.hijos, nivel: 1 }"></ng-container>
+          </div>
+
+        </div>
+      </ng-container>
+    </div>
+
+  </main>
+  <!-- ====== FIN MENÚ EN ÁRBOL ====== -->
+
+  <!-- Plantilla recursiva para los nodos hijos -->
+  <ng-template #nodoTpl let-nodos let-nivel="nivel">
+    <ul class="arbol-lista" [style.--nivel]="nivel">
+      <li *ngFor="let nodo of nodos; trackBy: trackByNodo" class="arbol-item">
+
+        <div
+          class="arbol-nodo"
+          [class.es-grupo]="esGrupo(nodo)"
+          (click)="seleccionarNodo(nodo)"
+        >
+          <img *ngIf="nodo.imagen" class="nodo-icono-img" [src]="nodo.imagen" [alt]="nodo.label" loading="lazy" decoding="async" />
+          <span class="nodo-icono" *ngIf="!nodo.imagen">{{ nodo.icono }}</span>
+          <span class="nodo-label" [innerHTML]="resaltar(nodo.label)"></span>
+          <span class="nodo-chevron" *ngIf="esGrupo(nodo)" [class.abierto]="estaExpandido(nodo)" (click)="clicEnChevron($event, nodo)">▸</span>
+        </div>
+
+        <div class="arbol-subnivel" *ngIf="esGrupo(nodo) && estaExpandido(nodo)">
+          <ng-container *ngTemplateOutlet="nodoTpl; context: { $implicit: nodo.hijos, nivel: nivel + 1 }"></ng-container>
+        </div>
+
+      </li>
+    </ul>
+  </ng-template>
+
+</div>

@@ -1,0 +1,15 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/exportacion.png'"></app-header>
+
+  <div class="tarjeta mt-4">
+    <h5>Qué trae el paquete</h5>
+    <p class="mb-2">Un zip con tres libros de Excel (todas las cifras con su historial, el catálogo de indicadores con el índice por estándar, y la huella con sus factores, sedes y consumos), los informes generados y los soportes que se subieron a las tablas.</p>
+    <button class="btn btn-geo btn-lg" [disabled]="generando" (click)="generar()">{{ generando ? 'Generando...' : '📦 Generar y descargar' }}</button>
+  </div>
+
+  <div class="tarjeta" *ngIf="datos.length > 0">
+    <h5>Exportaciones anteriores</h5>
+    <app-tablas [titulos]="titulos" [datos]="datos" [acciones]="acciones" [exportarExcel]="false" (clicAccion)="clicAccion($event)"></app-tablas>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="modulo">
+  <app-header
+    [tituloModulo]="titulo"
+    [mostrarCrear]="false"
+    [raiz]="regresar"
+    [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/asg-niveles.png'">
+  </app-header>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <label for="orden" class="form-label">Orden <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" inputmode="numeric" id="orden" [(ngModel)]="model.orden" [disabled]="!editable">
+        <small class="form-text text-muted">Primero se aprueba el nivel 1, luego el 2...</small>
+      </div>
+      <div class="col-md-6 mb-4">
+        <label for="codigo" class="form-label">Código <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="codigo" [(ngModel)]="model.codigo" [disabled]="!editable">
+      </div>
+      <div class="col-md-6 mb-4">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="nombre" [(ngModel)]="model.nombre" [disabled]="!editable">
+      </div>
+      <div class="col-md-6 mb-4">
+        <label for="codigo_permiso" class="form-label">Permiso que aprueba <span class="text-danger">*</span></label>
+        <select class="form-select form-select-lg" id="codigo_permiso" [(ngModel)]="model.codigo_permiso" [disabled]="!editable">
+          <option [ngValue]="null">Selecciona...</option>
+          <option *ngFor="let o of permisos" [ngValue]="o.valor">{{ o.texto }}</option>
+        </select>
+        <small class="form-text text-muted">Quien tenga este permiso en su rol aprueba en este nivel</small>
+      </div>
+      <div class="col-md-6 mb-4 d-flex align-items-end">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="por_area" [(ngModel)]="model.por_area" [disabled]="!editable">
+          <label class="form-check-label" for="por_area">Solo alguien del área de la tabla</label>
+        </div>
+        <small class="form-text text-muted">Por ejemplo, el jefe del área que diligenció</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-4 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6" *ngIf="editable">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-avance.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="total-general" *ngIf="total.total">
+      <strong>{{ total.porcentaje }}%</strong> aprobado · {{ total.aprobada }} de {{ total.total }} tablas
+    </div>
+  </div>
+
+  <div class="tarjetas-areas">
+    <div class="tarjeta-area" *ngFor="let a of areas">
+      <div class="encabezado">
+        <h6>{{ a.area }}</h6>
+        <span class="porcentaje">{{ a.porcentaje }}%</span>
+      </div>
+      <div class="barra">
+        <span *ngFor="let e of estados" [class]="e.clave" [style.width.%]="ancho(a, e.clave)" [title]="e.texto + ': ' + a[e.clave]"></span>
+      </div>
+      <div class="conteos">
+        <ng-container *ngFor="let e of estados">
+          <span class="estado {{ e.clave }}" *ngIf="a[e.clave] > 0">{{ e.texto }}: {{ a[e.clave] }}</span>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <app-tablas
+    [titulos]="titulos"
+    [datos]="detalle"
+    [acciones]="acciones"
+    [mostrarBuscar]="true"
+    [columnasFiltro]="columnasFiltro"
+    (clicAccion)="clicAccion($event)"
+  ></app-tablas>
+</div>

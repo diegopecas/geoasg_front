@@ -1,0 +1,28 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/huella'" [regresar]="'/huella'"
+    [iconoTitulo]="'/assets/images/geovisor.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="resumen-estados">
+      <span class="chip-estado">Sedes en el mapa <strong>{{ sedes.length }}</strong></span>
+      <span class="chip-estado chip-alerta" *ngIf="sinUbicacion > 0">Sin ubicación <strong>{{ sinUbicacion }}</strong></span>
+    </div>
+  </div>
+
+  <div class="geovisor">
+    <aside class="geovisor-lista">
+      <input class="form-control mb-2" type="search" placeholder="Buscar sede o ciudad" [(ngModel)]="buscar">
+      <div class="geovisor-sede" *ngFor="let s of sedesFiltradas" (click)="irASede(s)" role="button">
+        <strong>{{ s.nombre }}</strong>
+        <small>{{ s.ciudad }}</small>
+        <small>⚡ {{ s.energia_kwh | numeroCo:'1.0-0' }} kWh · 👣 {{ s.emisiones_t === null ? '—' : (s.emisiones_t | numeroCo:'1.0-1') }} t</small>
+      </div>
+      <p class="texto-ayuda" *ngIf="sedes.length === 0">No hay sedes con ubicación. Ubícalas en la opción Sedes.</p>
+    </aside>
+    <div class="geovisor-mapa">
+      <div #mapa class="mapa-huella mapa-geovisor"></div>
+      <p class="texto-ayuda mt-1 mb-0">El tamaño del punto crece con las emisiones de la sede en el periodo.</p>
+    </div>
+  </div>
+</div>

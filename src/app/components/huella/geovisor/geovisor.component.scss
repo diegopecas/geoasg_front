@@ -1,0 +1,44 @@
+.geovisor {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  margin: 0 20px 1.5rem;
+}
+
+.geovisor-lista {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  padding: 0.75rem;
+  max-height: calc(100vh - 230px);
+  overflow-y: auto;
+}
+
+.geovisor-sede {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+
+  small {
+    color: #6b7280;
+  }
+
+  &:hover {
+    background: #f5f3ff;
+    border-left-color: #764ba2;
+  }
+}
+
+@media (max-width: 768px) {
+  .geovisor {
+    grid-template-columns: 1fr;
+    margin: 0 10px 1rem;
+  }
+
+  .geovisor-lista {
+    order: 2;
+    max-height: 260px;
+  }
+}

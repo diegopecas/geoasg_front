@@ -1,0 +1,50 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-importar-excel.png'"></app-header>
+
+  <div class="tarjeta mt-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-3">
+        <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+      </div>
+      <div class="col-md-4">
+        <label for="plantilla" class="form-label mb-1">Plantilla de importación</label>
+        <select id="plantilla" class="form-select" [(ngModel)]="idImportacion" (ngModelChange)="vista = null">
+          <option value="">Escoge la plantilla</option>
+          <option *ngFor="let p of plantillas" [value]="p.id">{{ p.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="archivo" class="form-label mb-1">Libro de Excel (.xlsx)</label>
+        <input id="archivo" class="form-control" type="file" accept=".xlsx" (change)="alEscogerArchivo($event)">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-geo w-100" [disabled]="procesando" (click)="revisar()">{{ procesando && !vista ? 'Revisando...' : 'Revisar' }}</button>
+      </div>
+    </div>
+    <p class="texto-ayuda mt-3 mb-0">Si el periodo está abierto, las cifras quedan en borrador para que el área las revise y las envíe. Los años cerrados quedan como histórico aprobado. No se cambian tablas que ya están en revisión o aprobadas.</p>
+  </div>
+
+  <ng-container *ngIf="vista">
+    <div class="tarjeta borde-error" *ngIf="vista.errores.length > 0">
+      <h5>Errores ({{ vista.errores.length }}): corrige el archivo y vuelve a revisarlo</h5>
+      <ul class="mb-0"><li *ngFor="let e of vista.errores">{{ e }}</li></ul>
+    </div>
+    <div class="tarjeta borde-aviso" *ngIf="vista.advertencias.length > 0">
+      <h5>Advertencias ({{ vista.advertencias.length }})</h5>
+      <ul class="mb-0"><li *ngFor="let a of vista.advertencias">{{ a }}</li></ul>
+    </div>
+    <div class="tarjeta">
+      <h5>Lo que se va a cargar</h5>
+      <app-tablas [titulos]="titulosResumen" [datos]="resumen" [exportarExcel]="false"></app-tablas>
+      <button class="btn btn-geo btn-lg mt-3" [disabled]="procesando || vista.errores.length > 0 || resumen.length === 0" (click)="aplicar()">
+        {{ procesando ? 'Cargando...' : '✔ Confirmar y cargar' }}
+      </button>
+    </div>
+  </ng-container>
+
+  <div class="tarjeta" *ngIf="historial.length > 0">
+    <h5>Cargues anteriores</h5>
+    <app-tablas [titulos]="titulosHistorial" [datos]="historial" [mostrarBuscar]="true" [columnasFiltro]="['Plantilla', 'Periodo', 'Resultado']"></app-tablas>
+  </div>
+</div>

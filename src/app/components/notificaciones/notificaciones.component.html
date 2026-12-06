@@ -1,0 +1,18 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/menu'" [regresar]="'/menu'"
+    [iconoTitulo]="'/assets/images/notificaciones.png'"></app-header>
+
+  <div class="barra-superior">
+    <div class="resumen-estados">
+      <span class="chip-estado">Sin leer <strong>{{ noLeidas }}</strong></span>
+      <span class="chip-estado">Total <strong>{{ datos.length }}</strong></span>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-outline-secondary" [disabled]="seleccionadas.length === 0" (click)="marcar(false)">Marcar seleccionadas ({{ seleccionadas.length }})</button>
+      <button class="btn btn-geo" [disabled]="noLeidas === 0" (click)="marcar(true)">Marcar todas como leídas</button>
+    </div>
+  </div>
+
+  <app-tablas [titulos]="titulos" [datos]="datos" [acciones]="acciones" [seleccionMultiple]="true" [mostrarBuscar]="true"
+    [columnasFiltro]="['Tipo', 'Leída']" (seleccionCambiada)="seleccionadas = $event" (clicAccion)="clicAccion($event)"></app-tablas>
+</div>

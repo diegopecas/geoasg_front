@@ -1,0 +1,99 @@
+<div class="modulo">
+  <app-header
+    [tituloModulo]="titulo"
+    [mostrarCrear]="false"
+    [accion]="'Consultar'"
+    [raiz]="'/administracion/datos-maestros/apariencia'"
+    [regresar]="'/administracion/datos-maestros'"
+    [iconoTitulo]="'/assets/images/apariencia.png'"
+  ></app-header>
+
+  <div class="container-fluid mt-3">
+    <div class="tarjeta-apariencia">
+
+      <p class="intro">
+        Elige los colores, los logos y la imagen de fondo de tu empresa. Se aplican en toda la aplicación y en las encuestas públicas.
+        Mientras los eliges, la aplicación se pinta con ellos; si sales sin guardar, vuelve a como estaba.
+        <span *ngIf="!configurada">Ahora tienes los colores de GeoASG.</span>
+      </p>
+
+      <div class="colores">
+        <div class="color">
+          <label class="form-label" for="color-principal">Color principal</label>
+          <small class="text-muted d-block">Botones, bordes y realces</small>
+          <div class="campo-color">
+            <input type="color" class="selector" aria-label="Elegir color principal"
+                   [ngModel]="principal" (ngModelChange)="cambiarPrincipal($event)" />
+            <input class="form-control" id="color-principal" maxlength="7" autocomplete="off" spellcheck="false"
+                   [ngModel]="principal" (ngModelChange)="cambiarPrincipal($event)" placeholder="#RRGGBB" />
+          </div>
+        </div>
+        <div class="color">
+          <label class="form-label" for="color-acento">Color de acento</label>
+          <small class="text-muted d-block">Títulos, íconos y textos destacados</small>
+          <div class="campo-color">
+            <input type="color" class="selector" aria-label="Elegir color de acento"
+                   [ngModel]="acento" (ngModelChange)="cambiarAcento($event)" />
+            <input class="form-control" id="color-acento" maxlength="7" autocomplete="off" spellcheck="false"
+                   [ngModel]="acento" (ngModelChange)="cambiarAcento($event)" placeholder="#RRGGBB" />
+          </div>
+        </div>
+      </div>
+
+      <div class="aviso" *ngIf="principalMuyOscuro">
+        El color principal es oscuro. Algunos botones van rellenos con él y texto oscuro encima: un tono claro o medio se lee mejor.
+      </div>
+
+      <!-- Vista previa -->
+      <div class="vista-previa" aria-label="Vista previa">
+        <span class="titulo-previa"><i class="fas fa-star"></i> Así se ve</span>
+        <div class="fila-previa">
+          <button type="button" class="boton-borde">Botón</button>
+          <button type="button" class="boton-relleno">Botón principal</button>
+          <span class="chip">Pestaña activa</span>
+        </div>
+        <div class="barra-previa"><span></span></div>
+      </div>
+
+      <!-- Logos e imagen de fondo del cliente: se guardan al subirlos o quitarlos -->
+      <div class="imagenes-propias">
+        <span class="form-label d-block">Logos e imagen de fondo</span>
+        <small class="text-muted d-block mb-2">Se guardan apenas los subes. Lo que no subas sale con lo de GeoASG.</small>
+        <div class="imagen-propia" *ngFor="let imagen of imagenes">
+          <div class="imagen-vista" [class.fondo]="imagen.tipo === 'fondo'" [class.vacia]="!imagen.url"
+               [style.background-image]="imagen.url ? 'url(' + imagen.url + ')' : null">
+            <span *ngIf="!imagen.url">De GeoASG</span>
+            <span *ngIf="imagen.subiendo" class="subiendo"><i class="fas fa-spinner fa-spin"></i></span>
+          </div>
+          <div class="imagen-datos">
+            <b>{{ imagen.titulo }}</b>
+            <small class="text-muted d-block">{{ imagen.ayuda }}</small>
+            <div class="imagen-acciones">
+              <label class="boton-borde mb-0" [class.deshabilitado]="imagen.subiendo">
+                <i class="fas fa-upload"></i> {{ imagen.url ? 'Cambiar' : 'Subir' }}
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden [disabled]="imagen.subiendo" (change)="elegirImagen(imagen, $event)" />
+              </label>
+              <button class="boton-borde" type="button" *ngIf="imagen.url" [disabled]="imagen.subiendo" (click)="quitarImagen(imagen)">
+                <i class="fas fa-trash"></i> Quitar
+              </button>
+            </div>
+          </div>
+        </div>
+        <small class="text-muted d-block">JPG, PNG, WEBP o GIF de máximo 5 MB. Los logos, mejor en PNG con fondo transparente.</small>
+      </div>
+
+      <div class="botones mt-4">
+        <button class="boton-borde" type="button" [disabled]="guardando || !validos" (click)="guardar()">
+          <i class="fas fa-save"></i> Guardar
+        </button>
+        <button class="boton-borde" type="button" *ngIf="configurada" (click)="volverAGeoasg()">
+          <i class="fas fa-undo"></i> Volver a los colores de GeoASG
+        </button>
+        <button class="boton-borde" type="button" (click)="cancelar()">
+          <i class="fas fa-times-circle"></i> Cancelar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-mis-tablas.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+    <div class="resumen-estados">
+      <span class="estado {{ r.estado }}" *ngFor="let r of resumen">{{ r.texto }}: {{ r.total }}</span>
+    </div>
+  </div>
+
+  <p class="texto-ayuda mx-4" *ngIf="periodo && datos.length === 0">No tienes tablas asignadas en este periodo. Pide al administrador que te asocie a tu área.</p>
+
+  <app-tablas
+    [titulos]="titulos"
+    [datos]="datos"
+    [acciones]="acciones"
+    [mostrarBuscar]="true"
+    [columnasFiltro]="columnasFiltro"
+    (clicAccion)="clicAccion($event)"
+  ></app-tablas>
+</div>

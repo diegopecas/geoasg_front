@@ -1,0 +1,51 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="'/reporte'" [regresar]="'/reporte'"
+    [iconoTitulo]="'/assets/images/asg-indice.png'"></app-header>
+
+  <div class="barra-superior">
+    <app-selector-periodo (periodoCambiado)="alCambiarPeriodo($event)"></app-selector-periodo>
+  </div>
+
+  <app-tablas [titulos]="titulos" [datos]="datos" [acciones]="acciones" [mostrarBuscar]="true"
+    [columnasFiltro]="columnasFiltro" (clicAccion)="clicAccion($event)"></app-tablas>
+
+  <div class="tarjeta mt-4" id="panel-edicion" *ngIf="edicion">
+    <h5>{{ edicion.codigo }} · {{ edicion.nombre }}</h5>
+    <div class="row">
+      <div class="col-md-9 mb-3">
+        <label class="form-label" for="ubicacion">Ubicación en el informe</label>
+        <input class="form-control" id="ubicacion" [(ngModel)]="edicion.ubicacion_informe">
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label" for="pagina">Página</label>
+        <input class="form-control" id="pagina" [(ngModel)]="edicion.pagina">
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="verificado" [(ngModel)]="edicion.verificado_externamente">
+          <label class="form-check-label" for="verificado">Verificado por un tercero</label>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="omision" [(ngModel)]="edicion.tiene_omision">
+          <label class="form-check-label" for="omision">Tiene omisión</label>
+        </div>
+      </div>
+      <ng-container *ngIf="edicion.tiene_omision">
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="razon">Razón de la omisión <span class="text-danger">*</span></label>
+          <input class="form-control" id="razon" [(ngModel)]="edicion.razon_omision">
+        </div>
+        <div class="col-md-8 mb-3">
+          <label class="form-label" for="explicacion">Explicación</label>
+          <input class="form-control" id="explicacion" [(ngModel)]="edicion.explicacion_omision">
+        </div>
+      </ng-container>
+    </div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-geo" (click)="guardar()">Grabar</button>
+      <button class="btn btn-secondary" (click)="edicion = null">Cancelar</button>
+    </div>
+  </div>
+</div>

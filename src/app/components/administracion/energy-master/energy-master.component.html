@@ -1,0 +1,42 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/energy-master.png'"></app-header>
+
+  <div class="container mt-4" *ngIf="model">
+    <div class="tarjeta mx-0">
+      <h5>Conexión</h5>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label for="modo" class="form-label">Modo</label>
+          <select class="form-select" id="modo" [(ngModel)]="model.modo">
+            <option value="simulado">Simulado (datos de prueba)</option>
+            <option value="real">Real (API del banco)</option>
+          </select>
+        </div>
+        <div class="col-md-8 mb-3">
+          <label for="url" class="form-label">Dirección de la API</label>
+          <input class="form-control" type="text" id="url" [(ngModel)]="model.url_base" [disabled]="model.modo !== 'real'">
+        </div>
+        <div class="col-md-8 mb-3">
+          <label for="token" class="form-label">Token de acceso</label>
+          <input class="form-control" type="password" id="token" autocomplete="new-password" [(ngModel)]="tokenNuevo" [disabled]="model.modo !== 'real'">
+          <small class="form-text text-muted">{{ model.tiene_secreto ? 'Guardado: ' + model.secreto_mascara + '. Escribe otro solo si cambia.' : 'Sin token guardado.' }}</small>
+        </div>
+        <div class="col-md-4 mb-3 d-flex align-items-end">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="activo" [(ngModel)]="model.activo">
+            <label class="form-check-label" for="activo">Activa</label>
+          </div>
+        </div>
+      </div>
+      <p class="texto-ayuda mb-1" *ngIf="model.ultima_sincronizacion">Última sincronización: {{ model.ultima_sincronizacion | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p class="texto-ayuda mb-0">Los consumos se cruzan con las sedes por el código de Energy Master de cada sede. En modo simulado se generan consumos de prueba para ver las pantallas.</p>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+    </div>
+  </div>
+</div>

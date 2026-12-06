@@ -1,0 +1,7 @@
+.titulo-bloque {
+  color: var(--color-acento, #764ba2);
+  font-weight: 600;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}

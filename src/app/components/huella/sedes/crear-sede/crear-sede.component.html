@@ -1,0 +1,73 @@
+<div class="modulo">
+  <app-header [tituloModulo]="titulo" [mostrarCrear]="false" [raiz]="regresar" [regresar]="regresar"
+    [iconoTitulo]="'/assets/images/sedes.png'"></app-header>
+
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <label for="codigo" class="form-label">Código <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="codigo" [(ngModel)]="model.codigo">
+      </div>
+      <div class="col-md-8 mb-3">
+        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" type="text" id="nombre" [(ngModel)]="model.nombre">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="tipo" class="form-label">Tipo</label>
+        <select class="form-select form-select-lg" id="tipo" [(ngModel)]="model.tipo">
+          <option *ngFor="let t of tipos" [ngValue]="t.codigo">{{ t.nombre }}</option>
+        </select>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="ciudad" class="form-label">Ciudad</label>
+        <input class="form-control form-control-lg" type="text" id="ciudad" [(ngModel)]="model.ciudad">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="departamento" class="form-label">Departamento</label>
+        <input class="form-control form-control-lg" type="text" id="departamento" [(ngModel)]="model.departamento">
+      </div>
+      <div class="col-md-8 mb-3">
+        <label for="direccion" class="form-label">Dirección</label>
+        <input class="form-control form-control-lg" type="text" id="direccion" [(ngModel)]="model.direccion">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="externo" class="form-label">Código en Energy Master</label>
+        <input class="form-control form-control-lg" type="text" id="externo" [(ngModel)]="model.codigo_externo">
+        <small class="form-text text-muted">Con este código se cruzan los consumos que llegan de Energy Master</small>
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="lat" class="form-label">Latitud</label>
+        <input class="form-control form-control-lg" type="text" inputmode="decimal" id="lat" [(ngModel)]="model.latitud" (change)="pintarPunto(true)">
+      </div>
+      <div class="col-md-4 mb-3">
+        <label for="lng" class="form-label">Longitud</label>
+        <input class="form-control form-control-lg" type="text" inputmode="decimal" id="lng" [(ngModel)]="model.longitud" (change)="pintarPunto(true)">
+      </div>
+      <div class="col-md-4 mb-3 d-flex align-items-end">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="activo" [(ngModel)]="model.activo">
+          <label class="form-check-label" for="activo">Activa</label>
+        </div>
+      </div>
+      <div class="col-12 mb-3">
+        <div #mapa class="mapa-huella mapa-formulario"></div>
+        <small class="form-text text-muted">Haz clic en el mapa para ubicar la sede, o escribe la latitud y la longitud.</small>
+      </div>
+      <div class="col-12 mb-3">
+        <label for="geometria" class="form-label">Polígono del predio (GeoJSON, opcional)</label>
+        <textarea class="form-control" id="geometria" rows="3" [(ngModel)]="model.geometria"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-2 mb-5">
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-warning w-100" (click)="guardar()">Grabar</button>
+      </div>
+      <div class="col-sm-6">
+        <button class="btn btn-lg btn-secondary w-100" (click)="volver()">Volver</button>
+      </div>
+    </div>
+  </div>
+</div>

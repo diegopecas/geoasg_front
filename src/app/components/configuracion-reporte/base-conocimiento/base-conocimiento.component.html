@@ -1,0 +1,25 @@
+<div class="modulo">
+  <app-header
+    [tituloModulo]="titulo"
+    [mostrarCrear]="true"
+    [accion]="'ConsultarTodos'"
+    [raiz]="raiz"
+    [regresar]="'/configuracion-reporte'"
+    [iconoTitulo]="'/assets/images/asg-base-conocimiento.png'"
+  ></app-header>
+
+  <div class="tarjeta mt-4">
+    <h5>Qué usa la IA</h5>
+    <p class="texto-ayuda mb-0">Al redactar un capítulo, la IA busca aquí los fragmentos más parecidos al tema, solo de años anteriores al del informe, y sigue la guía de estilo. Las cifras del año siempre salen de las tablas aprobadas. La información del banco no se usa para entrenar modelos.</p>
+  </div>
+
+  <app-tablas
+    [titulos]="titulos"
+    [datos]="datos"
+    [raiz]="raiz"
+    [accionEliminar]="true"
+    [mostrarBuscar]="true"
+    [columnasFiltro]="columnasFiltro"
+    (clicAccion)="clicAccion($event)"
+  ></app-tablas>
+</div>
