@@ -126,9 +126,8 @@ export class MenuComponent implements OnInit, OnDestroy {
 
     // Periodo abierto: las tablas encontradas se abren en ese año
     if (this.permisosService.tienePermiso('reporte.ver')) {
-      this.periodosReporteService.obtenerActual().subscribe({
-        next: (response: any) => (this.idPeriodoActual = response.body?.id || null)
-      });
+      // Sin spinner y una sola vez por sesión: volver al menú no debe verse como una carga
+      this.periodosReporteService.obtenerIdActualEnSegundoPlano().subscribe((id) => (this.idPeriodoActual = id));
     }
   }
 
