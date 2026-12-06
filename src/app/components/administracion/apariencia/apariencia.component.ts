@@ -29,8 +29,8 @@ export class AparienciaComponent implements OnInit, OnDestroy {
   titulo = 'Apariencia';
 
   // Colores de GeoASG: los que se ven cuando el cliente no configura nada.
-  public readonly PRINCIPAL_GEOASG = '#667eea';
-  public readonly ACENTO_GEOASG = '#764ba2';
+  public readonly PRINCIPAL_GEOASG = '#D98A46';
+  public readonly ACENTO_GEOASG = '#B8560F';
 
   public principal = this.PRINCIPAL_GEOASG;
   public acento = this.ACENTO_GEOASG;

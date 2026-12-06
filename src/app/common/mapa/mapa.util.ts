@@ -15,7 +15,7 @@ export function crearMapa(elemento: HTMLElement, centro: L.LatLngExpression = CE
   return mapa;
 }
 
-export function marcador(lat: number, lng: number, color = '#764ba2', radio = 9): L.CircleMarker {
+export function marcador(lat: number, lng: number, color = '#B8560F', radio = 9): L.CircleMarker {
   return L.circleMarker([lat, lng], { radius: radio, color: '#fff', weight: 2, fillColor: color, fillOpacity: 0.9 });
 }
 

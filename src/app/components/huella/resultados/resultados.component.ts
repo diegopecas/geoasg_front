@@ -87,7 +87,7 @@ export class ResultadosComponent implements AfterViewInit, OnDestroy {
       const verde = '#16a34a';
       this.graficas.push(this.barras(this.graficaCategoriasRef, this.categorias.map(c => c.nombre), this.categorias.map(c => c.toneladas), verde));
       const sedes = (this.actual.sedes as any[]).slice(0, 12);
-      this.graficas.push(this.barras(this.graficaSedesRef, sedes.map(s => s.sede), sedes.map(s => s.toneladas), '#764ba2'));
+      this.graficas.push(this.barras(this.graficaSedesRef, sedes.map(s => s.sede), sedes.map(s => s.toneladas), '#B8560F'));
     });
   }
 

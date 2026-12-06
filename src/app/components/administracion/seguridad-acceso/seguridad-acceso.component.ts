@@ -41,7 +41,7 @@ export class SeguridadAccesoComponent implements OnInit {
         title: 'Segundo factor obligatorio',
         text: 'Quienes aún no lo tienen deberán configurarlo con su celular la próxima vez que entren.',
         icon: 'info', showCancelButton: true, confirmButtonText: 'Continuar', cancelButtonText: 'Cancelar',
-        confirmButtonColor: 'var(--color-principal, #667eea)'
+        confirmButtonColor: 'var(--color-principal, #D98A46)'
       });
       if (!isConfirmed) return;
     }

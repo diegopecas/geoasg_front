@@ -12,7 +12,7 @@
 .kpi-tablero {
   background: #fff;
   border-radius: 14px;
-  border-left: 4px solid #764ba2;
+  border-left: 4px solid #B8560F;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
   padding: 0.9rem 1rem 0.7rem;
   display: flex;
@@ -25,7 +25,7 @@
   }
 
   &.activo {
-    box-shadow: 0 0 0 2px #764ba2, 0 6px 18px rgba(118, 75, 162, 0.18);
+    box-shadow: 0 0 0 2px #B8560F, 0 6px 18px rgba(184, 86, 15, 0.18);
   }
 }
 

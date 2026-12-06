@@ -65,7 +65,7 @@ export class FactoresComponent implements OnInit {
       text: '¿Desea eliminar el factor? Solo se puede si ningún dato lo usa.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

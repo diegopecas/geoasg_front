@@ -267,9 +267,9 @@ export class LoginComponent implements OnInit {
       title: '¿Olvidaste tu contraseña?',
       text: 'Para recuperar tu contraseña contacta al administrador de GeoASG de tu empresa; él puede restablecerla.',
       icon: 'info',
-      iconColor: 'var(--color-principal, #667eea)',
+      iconColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Entendido',
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
     });
   }
 
@@ -279,7 +279,7 @@ export class LoginComponent implements OnInit {
       text: texto,
       icon: icono,
       confirmButtonText: 'Entendido',
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
     });
   }
 

@@ -72,7 +72,7 @@ export class InformeIaComponent {
         title: 'El capítulo ya está revisado',
         text: 'La IA propone un texto nuevo; el texto revisado no se pierde hasta que lo cambies y guardes.',
         icon: 'question', showCancelButton: true, confirmButtonText: 'Generar', cancelButtonText: 'Cancelar',
-        confirmButtonColor: 'var(--color-principal, #667eea)'
+        confirmButtonColor: 'var(--color-principal, #D98A46)'
       });
       if (!isConfirmed) return;
     }
@@ -114,7 +114,7 @@ export class InformeIaComponent {
         title: 'Hay capítulos sin revisar',
         text: `${pendientes} capítulo(s) aún no están revisados. El documento se genera igual y los marca como pendientes.`,
         icon: 'question', showCancelButton: true, confirmButtonText: 'Generar borrador', cancelButtonText: 'Cancelar',
-        confirmButtonColor: 'var(--color-principal, #667eea)'
+        confirmButtonColor: 'var(--color-principal, #D98A46)'
       });
       if (!isConfirmed) return;
     }

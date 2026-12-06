@@ -60,7 +60,7 @@ export class CapasComponent implements OnInit {
       text: '¿Desea eliminar la capa y sus elementos?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

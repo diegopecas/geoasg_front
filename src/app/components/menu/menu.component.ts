@@ -441,11 +441,11 @@ export class MenuComponent implements OnInit, OnDestroy {
       title: '¿Desea salir del sistema?',
       text: 'Tu sesión será cerrada',
       icon: 'question',
-      iconColor: 'var(--color-principal, #667eea)',
+      iconColor: 'var(--color-principal, #D98A46)',
       showCancelButton: true,
       confirmButtonText: 'Salir',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       cancelButtonColor: '#E0E0E0',
       reverseButtons: true,
     }).then((result) => {

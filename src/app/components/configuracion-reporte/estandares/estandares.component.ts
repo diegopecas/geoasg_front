@@ -57,7 +57,7 @@ export class EstandaresComponent implements OnInit {
       text: '¿Desea eliminar el estándar?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

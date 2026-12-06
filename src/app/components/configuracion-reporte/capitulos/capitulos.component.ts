@@ -60,7 +60,7 @@ export class CapitulosComponent implements OnInit {
       text: '¿Desea eliminar el capítulo? Se borran también sus borradores.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

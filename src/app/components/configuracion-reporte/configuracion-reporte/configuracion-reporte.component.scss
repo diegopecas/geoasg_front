@@ -1,5 +1,5 @@
 // Variables de color
-$primary-color: var(--color-principal, #667eea);
+$primary-color: var(--color-principal, #D98A46);
 $secondary-color: #ff9800;
 $text-dark: #2c3e50;
 $text-light: #7f8c8d;
@@ -10,7 +10,7 @@ $hover-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 $color-catalogos: #e74c3c;
 $color-infraestructura: #3498db;
 $color-operaciones: #27ae60;
-$color-configuracion: #9b59b6;
+$color-configuracion: #D98A46;
 $color-seguridad: #2196F3;
 
 .modulo {
@@ -140,7 +140,7 @@ $color-seguridad: #2196F3;
   }
 
   &.configuracion {
-    background: linear-gradient(135deg, #e8d5f2 0%, #d4b5e8 100%);
+    background: linear-gradient(135deg, #fdeedf 0%, #f8d3ad 100%);
     --color-principal: #{$color-configuracion};
     --color-secundario: #{lighten($color-configuracion, 10%)};
   }
@@ -158,17 +158,17 @@ $color-seguridad: #2196F3;
     --color-secundario: #{var(--color-principal, #e9b835)};
   }
 
-  // Tarjetas de GeoASG: la paleta de la plataforma (morado y azul)
+  // Tarjetas de GeoASG: la paleta de la plataforma (naranja y azul)
   &.captura, &.catalogos {
-    background: linear-gradient(135deg, #e0e4fb 0%, #c3cbf6 100%);
-    --color-principal: #667eea;
-    --color-secundario: #8b9cf0;
+    background: linear-gradient(135deg, #fdeedf 0%, #f8d3ad 100%);
+    --color-principal: #D98A46;
+    --color-secundario: #e9a86a;
   }
 
   &.revision, &.contenido {
-    background: linear-gradient(135deg, #ece0f6 0%, #d8c2ec 100%);
-    --color-principal: #764ba2;
-    --color-secundario: #9a6fc4;
+    background: linear-gradient(135deg, #e6f3e6 0%, #c8e4ca 100%);
+    --color-principal: #3f8f5c;
+    --color-secundario: #6fb487;
   }
 
   &.informe, &.cargue {
@@ -246,7 +246,7 @@ $color-seguridad: #2196F3;
 
   > i {
     font-size: 1.9rem;
-    color: var(--color-principal, #764ba2);
+    color: var(--color-principal, #B8560F);
   }
 
   span {

@@ -212,7 +212,7 @@ export class CargueHistoricoComponent implements OnInit {
       showCancelButton: true,
       confirmButtonText: 'Aplicar',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: 'var(--color-principal, #667eea)'
+      confirmButtonColor: 'var(--color-principal, #D98A46)'
     });
     if (!isConfirmed) return;
     this.carguesService.aplicar(this.nombreArchivo, this.valores).subscribe({

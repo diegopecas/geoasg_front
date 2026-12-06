@@ -16,7 +16,7 @@ import { httpOptions } from './http';
  * general de la temporada o el general de Genialisis.
  *
  * Los estilos usan variables CSS con el dorado de Genialisis como respaldo,
- * por ejemplo `var(--color-principal, #667eea)`. Mientras el cliente no
+ * por ejemplo `var(--color-principal, #D98A46)`. Mientras el cliente no
  * configure colores las variables no existen y todo se ve con los dorados de
  * siempre; cuando los configura, aplicar() las define en la raíz del
  * documento y toda la aplicación cambia de una vez.

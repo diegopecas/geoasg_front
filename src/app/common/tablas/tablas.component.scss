@@ -13,8 +13,8 @@
   --background: #ffffff;
   --hover-amber: var(--color-principal-suave, #FFECB3);
   --row-alternate: var(--color-principal-suave, #FFFDE7);
-  --primary-purple: #7E57C2;
-  --primary-purple-dark: #5E35B1;
+  --primary-purple: #B8560F;
+  --primary-purple-dark: #8F420B;
   
   position: relative;
 }
@@ -201,11 +201,11 @@
               }
 
               &.fa-trash-can {
-                color: #7E57C2;
+                color: #B8560F;
 
                 &:hover {
-                  color: #5E35B1;
-                  background-color: rgba(126, 87, 194, 0.1);
+                  color: #8F420B;
+                  background-color: rgba(217, 138, 70, 0.1);
                   transform: scale(1.1);
                 }
               }
@@ -377,11 +377,11 @@
   }
 
   &.btn-danger {
-    background-color: #7E57C2;
+    background-color: #B8560F;
     color: #ffffff;
 
     &:hover {
-      background-color: #5E35B1;
+      background-color: #8F420B;
     }
   }
 
@@ -471,7 +471,7 @@
   }
 
   &.badge-danger {
-    background-color: #7E57C2;
+    background-color: #B8560F;
     color: #ffffff;
   }
 
@@ -558,7 +558,7 @@ select {
   &:focus {
     border-color: var(--primary-purple);
     outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(126, 87, 194, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(217, 138, 70, 0.25);
   }
 
   &:hover:not(:checked) {
@@ -600,5 +600,5 @@ select {
 .accion-icono-fa {
   width: 20px;
   text-align: center;
-  color: var(--color-principal, #764ba2);
+  color: var(--color-principal, #B8560F);
 }

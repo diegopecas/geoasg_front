@@ -60,7 +60,7 @@ export class ImportacionesComponent implements OnInit {
       text: '¿Desea eliminar la plantilla de importación? El historial de cargues se conserva solo si no tiene cargues.',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

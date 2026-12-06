@@ -59,7 +59,7 @@ export class NivelesAprobacionComponent implements OnInit {
       text: '¿Desea eliminar el nivel?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

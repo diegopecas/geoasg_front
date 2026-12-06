@@ -25,6 +25,7 @@
                     <div class="card-maestro-content">
                         <div class="icono-container" [ngClass]="tarjeta.claseIcono">
                             <img *ngIf="tarjeta.imagen" [src]="tarjeta.imagen" [alt]="tarjeta.titulo" />
+                            <i *ngIf="!tarjeta.imagen && tarjeta.icono" [ngClass]="tarjeta.icono"></i>
                         </div>
                         <h3 class="card-titulo" [innerHTML]="tarjeta.tituloHtml || tarjeta.titulo"></h3>
                         <p class="card-descripcion">{{ tarjeta.descripcion }}</p>

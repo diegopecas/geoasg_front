@@ -396,11 +396,11 @@ export class PermisosRolComponent implements OnInit {
       title: '¿Guardar permisos?',
       html: `Se asignarán <b>${codigosSeleccionados.length}</b> permisos al rol <b>${this.rolNombre}</b> en el portal <b>${this.portalSeleccionado}</b>.<br>Los permisos anteriores serán reemplazados.`,
       icon: 'question',
-      iconColor: 'var(--color-principal, #667eea)',
+      iconColor: 'var(--color-principal, #D98A46)',
       showCancelButton: true,
       confirmButtonText: 'Guardar',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       cancelButtonColor: '#E0E0E0',
       reverseButtons: true
     });
@@ -417,7 +417,7 @@ export class PermisosRolComponent implements OnInit {
           text: `Se asignaron ${codigosSeleccionados.length} permisos al rol ${this.rolNombre}`,
           icon: 'success',
           confirmButtonText: 'Aceptar',
-          confirmButtonColor: 'var(--color-principal, #667eea)'
+          confirmButtonColor: 'var(--color-principal, #D98A46)'
         });
       },
       error: (error: any) => {

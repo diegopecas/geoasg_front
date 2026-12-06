@@ -1,14 +1,14 @@
-// Colores del cliente: los estilos usan variables CSS con el morado de
-// GeoASG como respaldo, por ejemplo var(--color-principal, #667eea).
+// Colores del cliente: los estilos usan variables CSS con el naranja de
+// GeoASG como respaldo, por ejemplo var(--color-principal, #D98A46).
 // AparienciaService las define cuando el cliente configura sus colores
 // (--color-principal, --color-acento, --color-principal-suave,
 // --color-principal-linea, --color-principal-fondo y el primario de
-// Bootstrap --mo-primary). Sin configuracion no existen y se ve el morado.
+// Bootstrap --mo-primary). Sin configuracion no existen y se ve el naranja.
 // Por eso a un color de marca no se le aplican funciones de Sass (rgba,
 // darken): las transparencias van con color-mix.
 
 // Variable overrides first
-$primary: #667eea;
+$primary: #D98A46;
 $enable-shadows: true;
 $prefix: "mo-";
 
@@ -47,7 +47,7 @@ body {
 }
 
 .letra-color-lumen {
-    color: var(--color-principal, #667eea);
+    color: var(--color-principal, #D98A46);
 }
 
 .letra-color-negro {
@@ -85,7 +85,7 @@ body {
 
         &:hover {
             cursor: pointer;
-            background-color: color-mix(in srgb, var(--color-principal, #667eea) 95%, transparent);
+            background-color: color-mix(in srgb, var(--color-principal, #D98A46) 95%, transparent);
         }
     }
 
@@ -115,7 +115,7 @@ body {
 
         &:hover {
             cursor: pointer;
-            background-color: color-mix(in srgb, var(--color-principal, #667eea) 20%, transparent);
+            background-color: color-mix(in srgb, var(--color-principal, #D98A46) 20%, transparent);
         }
     }
 
@@ -137,7 +137,7 @@ body {
 
     &:hover {
         cursor: pointer;
-        background-color: color-mix(in srgb, var(--color-principal, #667eea) 95%, transparent);
+        background-color: color-mix(in srgb, var(--color-principal, #D98A46) 95%, transparent);
     }
 }
 

@@ -1,5 +1,5 @@
 // Variables de color
-$primary-color: var(--color-principal, #667eea);
+$primary-color: var(--color-principal, #D98A46);
 $secondary-color: #ff9800;
 $text-dark: #2c3e50;
 $text-light: #7f8c8d;
@@ -99,7 +99,7 @@ $hover-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
     background: linear-gradient(135deg, #cfe2ff 0%, #9ec5fe 100%);
   }
   &.financiero {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #D98A46 0%, #B8560F 100%);
   }
   img {
     width: 70%;

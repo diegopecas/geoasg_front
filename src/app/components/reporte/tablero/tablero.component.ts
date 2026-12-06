@@ -66,7 +66,7 @@ export class TableroComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   color(k: any): string {
-    return k.tendencia === 'buena' ? '#15803d' : k.tendencia === 'mala' ? '#b91c1c' : '#764ba2';
+    return k.tendencia === 'buena' ? '#15803d' : k.tendencia === 'mala' ? '#b91c1c' : '#B8560F';
   }
 
   private pintarMinis(): void {
@@ -95,7 +95,7 @@ export class TableroComponent implements OnInit, AfterViewInit, OnDestroy {
     const formato = new Intl.NumberFormat('es-CO', { maximumFractionDigits: k.decimales ?? 1 });
     const anios = k.serie.map((p: any) => p.anio);
     const datasets: any[] = [{
-      label: k.nombre, data: k.serie.map((p: any) => p.valor), borderColor: '#764ba2', backgroundColor: '#764ba2',
+      label: k.nombre, data: k.serie.map((p: any) => p.valor), borderColor: '#B8560F', backgroundColor: '#B8560F',
       borderWidth: 2, pointRadius: 5, pointHoverRadius: 7, tension: 0
     }];
     if (k.meta !== null) {

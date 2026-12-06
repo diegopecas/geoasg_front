@@ -1,7 +1,7 @@
 // ============================================
 // VARIABLES
 // ============================================
-$gold-primary: var(--color-principal, #667eea);
+$gold-primary: var(--color-principal, #D98A46);
 $gold-hover: var(--color-principal, #FFD54F);
 $gold-text-dark: var(--color-acento, #8B6914);
 $gold-text-medium: var(--color-acento, #A67C00);
@@ -276,7 +276,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
     background: $gold-primary;
     color: $black-primary;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-principal, #D98A46) 30%, transparent);
   }
 
   @media (max-width: 768px) {
@@ -300,10 +300,9 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   cursor: pointer;
   transition: $transition-base;
 
-  img {
-    width: 20px;
-    height: 20px;
-    filter: brightness(0) invert(1);
+  i {
+    font-size: 18px;
+    color: $gold-primary;
     transition: $transition-base;
   }
 
@@ -311,10 +310,10 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
     background: $gold-primary;
     color: $black-primary;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-principal, #D98A46) 30%, transparent);
 
-    img {
-      filter: brightness(0);
+    i {
+      color: $black-primary;
     }
   }
 
@@ -341,14 +340,13 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   transition: $transition-base;
   box-shadow: $shadow-md;
 
-  img {
-    width: 20px;
-    height: 20px;
+  i {
+    font-size: 18px;
   }
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-principal, #D98A46) 40%, transparent);
   }
 
   &:active {
@@ -387,8 +385,8 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   padding: 28px 32px;
   border: 3px solid $gold-primary;
   box-shadow: 
-    0 8px 40px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent),
-    0 0 60px color-mix(in srgb, var(--color-principal, #667eea) 10%, transparent),
+    0 8px 40px color-mix(in srgb, var(--color-principal, #D98A46) 30%, transparent),
+    0 0 60px color-mix(in srgb, var(--color-principal, #D98A46) 10%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
   overflow: hidden;
 
@@ -442,7 +440,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
     height: 160px;
     object-fit: contain;
     animation: birthdayBounce 2s ease-in-out infinite;
-    filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent));
+    filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--color-principal, #D98A46) 30%, transparent));
 
     @media (max-width: 768px) {
       width: 120px;
@@ -648,7 +646,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 .accesos-rapidos-container {
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 25%, transparent);
   border-radius: 16px;
   padding: 16px 20px;
 }
@@ -687,7 +685,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
     background: $white;
     border-color: $gold-primary;
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--color-principal, #667eea) 30%, transparent);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--color-principal, #D98A46) 30%, transparent);
   }
 
   &:active {
@@ -779,11 +777,11 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   border: 2px solid $gold-primary;
   border-radius: 16px;
   padding: 4px 14px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2), 0 0 0 4px color-mix(in srgb, var(--color-principal, #667eea) 12%, transparent);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2), 0 0 0 4px color-mix(in srgb, var(--color-principal, #D98A46) 12%, transparent);
   transition: $transition-base;
 
   &:focus-within {
-    box-shadow: 0 8px 32px color-mix(in srgb, var(--color-principal, #667eea) 35%, transparent), 0 0 0 4px color-mix(in srgb, var(--color-principal, #667eea) 20%, transparent);
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--color-principal, #D98A46) 35%, transparent), 0 0 0 4px color-mix(in srgb, var(--color-principal, #D98A46) 20%, transparent);
     transform: translateY(-1px);
   }
 }
@@ -915,14 +913,14 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 .persona-card {
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 25%, transparent);
   border-radius: 14px;
   overflow: hidden;
   margin-bottom: 10px;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--color-principal, #667eea) 50%, transparent);
+    border-color: color-mix(in srgb, var(--color-principal, #D98A46) 50%, transparent);
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
   }
 }
@@ -978,8 +976,8 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 .persona-badge {
   padding: 3px 10px;
   border-radius: 20px;
-  background: color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 50%, transparent);
+  background: color-mix(in srgb, var(--color-principal, #D98A46) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 50%, transparent);
   font-size: 11px;
   font-family: inherit;
   font-weight: 700;
@@ -993,7 +991,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
     border-color: $gold-primary;
     color: $black-primary;
     transform: translateY(-1px);
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-principal, #D98A46) 40%, transparent);
   }
 
   // Inactivo: en gris, sin el dorado de la marca
@@ -1035,7 +1033,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   padding: 11px 15px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.82);
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 45%, transparent);
   font-size: 0.88rem;
   color: rgba(0, 0, 0, 0.72);
   line-height: 1.4;
@@ -1081,7 +1079,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 40%, transparent);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.8);
   cursor: pointer;
@@ -1091,7 +1089,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 
   &:hover {
     background: $white;
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-principal, #667eea) 28%, transparent);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--color-principal, #D98A46) 28%, transparent);
   }
 }
 
@@ -1115,7 +1113,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   &:hover {
     background: $white;
     transform: translateX(3px);
-    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-principal, #D98A46) 25%, transparent);
   }
 
   // Inactivo: apagado, pero se puede abrir igual
@@ -1175,18 +1173,18 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 .menu-seccion-card {
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 25%, transparent);
   border-radius: 16px;
   overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--color-principal, #667eea) 50%, transparent);
+    border-color: color-mix(in srgb, var(--color-principal, #D98A46) 50%, transparent);
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
   }
 
   &.es-link .seccion-header:hover {
-    background: color-mix(in srgb, var(--color-principal, #667eea) 18%, transparent);
+    background: color-mix(in srgb, var(--color-principal, #D98A46) 18%, transparent);
   }
 }
 
@@ -1263,7 +1261,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   &:hover {
     background: $white;
     transform: translateX(3px);
-    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-principal, #667eea) 25%, transparent);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--color-principal, #D98A46) 25%, transparent);
   }
 
   &.es-grupo {
@@ -1306,7 +1304,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 .arbol-subnivel {
   margin-left: 14px;
   padding-left: 10px;
-  border-left: 2px solid color-mix(in srgb, var(--color-principal, #667eea) 35%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--color-principal, #D98A46) 35%, transparent);
 }
 
 // Resaltado de coincidencias de búsqueda
@@ -1340,7 +1338,7 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
 
     &:hover {
       transform: translateY(-2px) !important;
-      box-shadow: 0 8px 24px color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent) !important;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--color-principal, #D98A46) 40%, transparent) !important;
     }
   }
 }
@@ -1481,11 +1479,13 @@ $confetti-colors: #FF6B6B, var(--color-principal, #FFD93D), #6BCB77, #4D96FF, #F
   border: 2px solid $gold-primary;
   border-radius: 12px;
   font-size: 20px;
+  color: $gold-primary;
   cursor: pointer;
   transition: $transition-base;
 
   &:hover {
     background: $gold-primary;
+    color: $black-primary;
     transform: translateY(-2px);
   }
 }

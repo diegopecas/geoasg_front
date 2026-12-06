@@ -87,12 +87,12 @@ export class GeovisorComponent implements AfterViewInit, OnDestroy {
     const maximo = Math.max(1, ...this.sedes.map(s => Number(s.emisiones_t || 0)));
     for (const s of this.sedes) {
       const radio = 7 + Math.sqrt(Number(s.emisiones_t || 0) / maximo) * 15;
-      const punto = marcador(Number(s.latitud), Number(s.longitud), '#764ba2', radio).bindPopup(this.popup(s));
+      const punto = marcador(Number(s.latitud), Number(s.longitud), '#B8560F', radio).bindPopup(this.popup(s));
       punto.addTo(this.grupoSedes);
       this.puntos.set(s.id, punto);
       if (s.geometria) {
         try {
-          L.geoJSON(s.geometria, { style: { color: '#764ba2', weight: 2, fillOpacity: 0.15 } }).addTo(this.grupoSedes);
+          L.geoJSON(s.geometria, { style: { color: '#B8560F', weight: 2, fillOpacity: 0.15 } }).addTo(this.grupoSedes);
         } catch { /* geometría inválida: se ignora */ }
       }
     }

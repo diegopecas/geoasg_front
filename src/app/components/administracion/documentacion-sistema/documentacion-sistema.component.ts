@@ -383,7 +383,7 @@ export class DocumentacionSistemaComponent implements OnInit, OnDestroy {
       icon: 'info',
       title: 'Imágenes descargadas',
       html: `Copia las imágenes descargadas a:<br><code>src/assets/images/documentacion/</code>`,
-      confirmButtonColor: 'var(--color-acento, #764ba2)'
+      confirmButtonColor: 'var(--color-acento, #B8560F)'
     });
   }
 

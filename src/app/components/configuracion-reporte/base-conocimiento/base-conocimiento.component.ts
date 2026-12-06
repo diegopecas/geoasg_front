@@ -56,7 +56,7 @@ export class BaseConocimientoComponent implements OnInit {
       text: '¿Desea quitar el documento de la base de conocimiento?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, quitar',
       cancelButtonText: 'Cancelar'
     });

@@ -67,7 +67,7 @@ export class AprobacionesComponent {
       showCancelButton: true,
       confirmButtonText: 'Aprobar',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: 'var(--color-principal, #667eea)'
+      confirmButtonColor: 'var(--color-principal, #D98A46)'
     });
     if (!isConfirmed) {
       return;

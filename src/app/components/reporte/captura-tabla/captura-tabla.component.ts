@@ -390,7 +390,7 @@ export class CapturaTablaComponent implements OnInit {
       showCancelButton: true,
       confirmButtonText: 'Enviar',
       cancelButtonText: 'Seguir editando',
-      confirmButtonColor: 'var(--color-principal, #667eea)'
+      confirmButtonColor: 'var(--color-principal, #D98A46)'
     });
     if (!isConfirmed) return;
     this.guardar(() => {
@@ -415,7 +415,7 @@ export class CapturaTablaComponent implements OnInit {
       showCancelButton: true,
       confirmButtonText: 'Aprobar',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: 'var(--color-principal, #667eea)'
+      confirmButtonColor: 'var(--color-principal, #D98A46)'
     });
     if (!isConfirmed) return;
     this.capturasService.aprobarLote([this.datos.captura.id], value || null).subscribe({
@@ -479,7 +479,7 @@ export class CapturaTablaComponent implements OnInit {
       confirmButtonText: 'Guardar y salir',
       denyButtonText: 'Salir sin guardar',
       cancelButtonText: 'Seguir aquí',
-      confirmButtonColor: 'var(--color-principal, #667eea)'
+      confirmButtonColor: 'var(--color-principal, #D98A46)'
     }).then(r => {
       if (r.isConfirmed) this.guardar(() => this.router.navigate([this.regresar]));
       else if (r.isDenied) this.router.navigate([this.regresar]);

@@ -66,9 +66,9 @@
 
   .titulo-previa {
     font-weight: 700;
-    color: var(--color-acento, #764ba2);
+    color: var(--color-acento, #B8560F);
 
-    i { color: var(--color-acento, #764ba2); }
+    i { color: var(--color-acento, #B8560F); }
   }
 
   .fila-previa {
@@ -81,7 +81,7 @@
   .chip {
     padding: 0.35rem 0.8rem;
     border-radius: 8px;
-    border: 1.5px solid var(--color-acento, #764ba2);
+    border: 1.5px solid var(--color-acento, #B8560F);
     background: var(--color-principal-suave, #fff3d1);
     font-size: 0.85rem;
   }
@@ -96,7 +96,7 @@
       display: block;
       width: 65%;
       height: 100%;
-      background: var(--color-principal, #667eea);
+      background: var(--color-principal, #D98A46);
     }
   }
 }
@@ -118,10 +118,10 @@
   background: rgba(255, 255, 255, 0.85);
   color: #26231c;
 
-  i { color: var(--color-acento, #764ba2); }
+  i { color: var(--color-acento, #B8560F); }
 
   &:hover:not(:disabled) {
-    border-color: var(--color-acento, #764ba2);
+    border-color: var(--color-acento, #B8560F);
     background: var(--color-principal-suave, #fff3d1);
   }
 
@@ -129,8 +129,8 @@
 }
 
 .boton-relleno {
-  border: 1.5px solid var(--color-principal, #667eea);
-  background: var(--color-principal, #667eea);
+  border: 1.5px solid var(--color-principal, #D98A46);
+  background: var(--color-principal, #D98A46);
   color: #333;
 }
 

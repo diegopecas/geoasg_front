@@ -22,7 +22,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 16px;
-  border: 1px solid var(--color-principal, #667eea);
+  border: 1px solid var(--color-principal, #D98A46);
   border-radius: 8px 8px 0 0;
   margin: 8px auto 0 auto;
   max-width: calc(100vw - 16px);
@@ -139,14 +139,14 @@
   max-width: 340px;
   padding: 6px 18px 6px 6px;
   border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--color-principal, #667eea) 55%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--color-principal, #D98A46) 55%, transparent);
   background: linear-gradient(135deg,
       rgba(255, 255, 255, 0.85),
-      color-mix(in srgb, var(--color-principal, #667eea) 14%, rgba(255, 255, 255, 0.6)));
+      color-mix(in srgb, var(--color-principal, #D98A46) 14%, rgba(255, 255, 255, 0.6)));
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   box-shadow:
-    0 2px 10px color-mix(in srgb, var(--color-principal, #667eea) 22%, transparent),
+    0 2px 10px color-mix(in srgb, var(--color-principal, #D98A46) 22%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   color: var(--color-acento, #8B6914);
   text-decoration: none;
@@ -154,10 +154,10 @@
 }
 
 .nombre-organizacion:hover {
-  border-color: var(--color-principal, #667eea);
+  border-color: var(--color-principal, #D98A46);
   transform: translateY(-1px);
   box-shadow:
-    0 4px 14px color-mix(in srgb, var(--color-principal, #667eea) 35%, transparent),
+    0 4px 14px color-mix(in srgb, var(--color-principal, #D98A46) 35%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -173,7 +173,7 @@
   object-fit: contain;
   border-radius: 50%;
   background: #FFFFFF;
-  border: 1px solid color-mix(in srgb, var(--color-principal, #667eea) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-principal, #D98A46) 40%, transparent);
   padding: 2px;
   box-sizing: border-box;
 }
@@ -301,12 +301,12 @@
 }
 
 .help-btn {
-  border-color: var(--color-principal, #667eea);
+  border-color: var(--color-principal, #D98A46);
   color: var(--color-acento, #8B6914);
 }
 
 .help-btn:hover {
-  background: var(--color-principal, #667eea);
+  background: var(--color-principal, #D98A46);
   color: #FFFFFF;
 }
 
@@ -321,13 +321,13 @@
 }
 
 .pin-btn.pinned {
-  border-color: var(--color-principal, #667eea);
+  border-color: var(--color-principal, #D98A46);
   color: var(--color-acento, #8B6914);
-  background: color-mix(in srgb, var(--color-principal, #667eea) 10%, transparent);
+  background: color-mix(in srgb, var(--color-principal, #D98A46) 10%, transparent);
 }
 
 .pin-btn.pinned:hover {
-  background: color-mix(in srgb, var(--color-principal, #667eea) 20%, transparent);
+  background: color-mix(in srgb, var(--color-principal, #D98A46) 20%, transparent);
 }
 
 .btn-icon {

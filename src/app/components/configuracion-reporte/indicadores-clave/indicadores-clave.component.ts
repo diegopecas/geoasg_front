@@ -64,7 +64,7 @@ export class IndicadoresClaveComponent implements OnInit {
       text: '¿Desea eliminar el indicador del tablero?',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });

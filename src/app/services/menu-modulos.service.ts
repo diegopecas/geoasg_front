@@ -105,6 +105,7 @@ export interface TarjetaModulo {
   titulo: string;
   descripcion: string;
   imagen?: string;
+  icono?: string;
   claseIcono: string;
   textoAccion: string;
   permiso?: string;
@@ -132,7 +133,7 @@ export class MenuModulosService {
         id: 'reporte',
         label: 'Reporte ASG',
         iconoArbol: '🌱',
-        imagen: '/assets/images/asg-reporte.png',
+        icono: 'fas fa-seedling',
         permiso: 'reporte.ver',
         ruta: '/reporte',
         rutaLabel: 'Módulo Reporte ASG',
@@ -146,11 +147,11 @@ export class MenuModulosService {
             claseIcono: 'captura',
             iconoArbol: '✍️',
             alt: 'Captura de información',
-            imagen: 'assets/images/asg-captura.png',
+            icono: 'fas fa-pen-to-square',
             permisos: ['reporte.ver'],
             keywords: ['diligenciar', 'llenar', 'capturar'],
             opciones: [
-              { id: 'mis-tablas', label: 'Mis tablas', alt: 'Mis tablas', imagen: 'assets/images/asg-mis-tablas.png', iconoArbol: '📝', ruta: '/reporte/mis-tablas', permiso: 'reporte.ver', keywords: ['diligenciar', 'llenar', 'capturar', 'pegar excel', 'tabla', 'enviar a revision'] },
+              { id: 'mis-tablas', label: 'Mis tablas', alt: 'Mis tablas', icono: 'fas fa-table-list', iconoArbol: '📝', ruta: '/reporte/mis-tablas', permiso: 'reporte.ver', keywords: ['diligenciar', 'llenar', 'capturar', 'pegar excel', 'tabla', 'enviar a revision'] },
               { id: 'importar-excel', label: 'Importar Excel', alt: 'Importar Excel', icono: 'fas fa-file-import', iconoArbol: '📥', ruta: '/reporte/importar-excel', permiso: 'reporte.importar', keywords: ['importar', 'excel', 'libro', 'cargar', 'subir', 'plantilla de importacion'] }
             ]
           },
@@ -161,13 +162,13 @@ export class MenuModulosService {
             claseIcono: 'revision',
             iconoArbol: '✅',
             alt: 'Revisión y aprobación',
-            imagen: 'assets/images/asg-revision.png',
+            icono: 'fas fa-clipboard-check',
             permisos: ['reporte.aprobaciones', 'reporte.avance', 'reporte.tablero'],
             keywords: ['aprobar', 'revisar', 'devolver'],
             opciones: [
-              { id: 'aprobaciones', label: 'Bandeja de aprobación', alt: 'Bandeja de aprobación', imagen: 'assets/images/asg-aprobaciones.png', iconoArbol: '📥', ruta: '/reporte/aprobaciones', permiso: 'reporte.aprobaciones', keywords: ['aprobar', 'devolver', 'revisar', 'lote', 'bandeja'] },
+              { id: 'aprobaciones', label: 'Bandeja de aprobación', alt: 'Bandeja de aprobación', icono: 'fas fa-inbox', iconoArbol: '📥', ruta: '/reporte/aprobaciones', permiso: 'reporte.aprobaciones', keywords: ['aprobar', 'devolver', 'revisar', 'lote', 'bandeja'] },
               { id: 'tablero', label: 'Tablero de indicadores clave', alt: 'Tablero de indicadores clave', icono: 'fas fa-chart-line', iconoArbol: '📊', ruta: '/reporte/tablero', permiso: 'reporte.tablero', keywords: ['tablero', 'indicadores clave', 'kpi', 'evolucion', 'historico', 'dashboard', 'metas'] },
-              { id: 'avance', label: 'Avance por área', alt: 'Avance por área', imagen: 'assets/images/asg-avance.png', iconoArbol: '📊', ruta: '/reporte/avance', permiso: 'reporte.avance', keywords: ['avance', 'tablero', 'progreso', 'estado', 'pendientes'] }
+              { id: 'avance', label: 'Avance por área', alt: 'Avance por área', icono: 'fas fa-bars-progress', iconoArbol: '📊', ruta: '/reporte/avance', permiso: 'reporte.avance', keywords: ['avance', 'tablero', 'progreso', 'estado', 'pendientes'] }
             ]
           },
           {
@@ -177,12 +178,12 @@ export class MenuModulosService {
             claseIcono: 'informe',
             iconoArbol: '📘',
             alt: 'Informe',
-            imagen: 'assets/images/asg-informe.png',
+            icono: 'fas fa-file-lines',
             permisos: ['reporte.informe', 'reporte.indice', 'reporte.informe_ia', 'reporte.reporte_estandar'],
             keywords: ['informe', 'word', 'ia', 'indice', 'capitulos', 'estandar'],
             opciones: [
-              { id: 'informe-gestion', label: 'Informe de gestión', alt: 'Informe de gestión', imagen: 'assets/images/asg-informe-word.png', iconoArbol: '📄', ruta: '/reporte/informe', permiso: 'reporte.informe', keywords: ['informe', 'word', 'ia', 'narrativa', 'redactar', 'docx'] },
-              { id: 'indice', label: 'Índice de contenido', alt: 'Índice de contenido', imagen: 'assets/images/asg-indice.png', iconoArbol: '🗂️', ruta: '/reporte/indice', permiso: 'reporte.indice', keywords: ['indice', 'tabla asg', 'gri', 'content index', 'paginas', 'omision', 'verificacion'] },
+              { id: 'informe-gestion', label: 'Informe de gestión', alt: 'Informe de gestión', icono: 'fas fa-file-word', iconoArbol: '📄', ruta: '/reporte/informe', permiso: 'reporte.informe', keywords: ['informe', 'word', 'ia', 'narrativa', 'redactar', 'docx'] },
+              { id: 'indice', label: 'Índice de contenido', alt: 'Índice de contenido', icono: 'fas fa-list-check', iconoArbol: '🗂️', ruta: '/reporte/indice', permiso: 'reporte.indice', keywords: ['indice', 'tabla asg', 'gri', 'content index', 'paginas', 'omision', 'verificacion'] },
               { id: 'informe-ia', label: 'Informe con IA por capítulos', alt: 'Informe con IA por capítulos', icono: 'fas fa-robot', iconoArbol: '🤖', ruta: '/reporte/informe-ia', permiso: 'reporte.informe_ia', keywords: ['informe', 'capitulos', 'ia', 'borrador', 'pdf', 'word', 'redactar'] },
               { id: 'reporte-estandar', label: 'Reporte por estándar', alt: 'Reporte por estándar', icono: 'fas fa-tags', iconoArbol: '🏷️', ruta: '/reporte/reporte-estandar', permiso: 'reporte.reporte_estandar', keywords: ['estandar', 'gri', 'sasb', 'csa', 'tcfd', 'cobertura', 'mapeo'] }
             ]
@@ -193,7 +194,7 @@ export class MenuModulosService {
         id: 'configuracion-reporte',
         label: 'Configuración del reporte',
         iconoArbol: '🧩',
-        imagen: '/assets/images/asg-configuracion.png',
+        icono: 'fas fa-sliders',
         permiso: 'configuracion_reporte.ver',
         ruta: '/configuracion-reporte',
         rutaLabel: 'Configuración del reporte',
@@ -207,14 +208,14 @@ export class MenuModulosService {
             claseIcono: 'catalogos',
             iconoArbol: '📚',
             alt: 'Catálogos',
-            imagen: 'assets/images/asg-estructura.png',
+            icono: 'fas fa-sitemap',
             permisos: ['configuracion_reporte.areas', 'configuracion_reporte.periodos', 'configuracion_reporte.estandares', 'configuracion_reporte.niveles'],
             keywords: ['catalogos', 'parametros'],
             opciones: [
-              { id: 'areas', label: 'Áreas', alt: 'Áreas', imagen: 'assets/images/asg-areas.png', iconoArbol: '🏢', ruta: '/configuracion-reporte/areas', permiso: 'configuracion_reporte.areas', keywords: ['areas', 'dependencias', 'vicepresidencias'] },
-              { id: 'periodos', label: 'Periodos', alt: 'Periodos', imagen: 'assets/images/asg-periodos.png', iconoArbol: '📅', ruta: '/configuracion-reporte/periodos', permiso: 'configuracion_reporte.periodos', keywords: ['periodos', 'años', 'anios', 'fecha limite', 'abrir', 'cerrar'] },
-              { id: 'estandares', label: 'Estándares', alt: 'Estándares', imagen: 'assets/images/asg-estandares.png', iconoArbol: '🏷️', ruta: '/configuracion-reporte/estandares', permiso: 'configuracion_reporte.estandares', keywords: ['estandares', 'gri', 'sasb', 'csa', 'msci', 'tcfd', 'ods', 'medidores'] },
-              { id: 'niveles-aprobacion', label: 'Niveles de aprobación', alt: 'Niveles de aprobación', imagen: 'assets/images/asg-niveles.png', iconoArbol: '🪜', ruta: '/configuracion-reporte/niveles-aprobacion', permiso: 'configuracion_reporte.niveles', keywords: ['niveles', 'aprobacion', 'cadena', 'revision', 'flujo'] }
+              { id: 'areas', label: 'Áreas', alt: 'Áreas', icono: 'fas fa-building-user', iconoArbol: '🏢', ruta: '/configuracion-reporte/areas', permiso: 'configuracion_reporte.areas', keywords: ['areas', 'dependencias', 'vicepresidencias'] },
+              { id: 'periodos', label: 'Periodos', alt: 'Periodos', icono: 'fas fa-calendar-days', iconoArbol: '📅', ruta: '/configuracion-reporte/periodos', permiso: 'configuracion_reporte.periodos', keywords: ['periodos', 'años', 'anios', 'fecha limite', 'abrir', 'cerrar'] },
+              { id: 'estandares', label: 'Estándares', alt: 'Estándares', icono: 'fas fa-tags', iconoArbol: '🏷️', ruta: '/configuracion-reporte/estandares', permiso: 'configuracion_reporte.estandares', keywords: ['estandares', 'gri', 'sasb', 'csa', 'msci', 'tcfd', 'ods', 'medidores'] },
+              { id: 'niveles-aprobacion', label: 'Niveles de aprobación', alt: 'Niveles de aprobación', icono: 'fas fa-stairs', iconoArbol: '🪜', ruta: '/configuracion-reporte/niveles-aprobacion', permiso: 'configuracion_reporte.niveles', keywords: ['niveles', 'aprobacion', 'cadena', 'revision', 'flujo'] }
             ]
           },
           {
@@ -224,12 +225,12 @@ export class MenuModulosService {
             claseIcono: 'contenido',
             iconoArbol: '🧮',
             alt: 'Indicadores y tablas',
-            imagen: 'assets/images/asg-contenido.png',
+            icono: 'fas fa-table-columns',
             permisos: ['configuracion_reporte.indicadores', 'configuracion_reporte.plantillas', 'configuracion_reporte.indicadores_clave'],
             keywords: ['indicadores', 'plantillas', 'tablas'],
             opciones: [
-              { id: 'indicadores', label: 'Indicadores', alt: 'Indicadores', imagen: 'assets/images/asg-indicadores.png', iconoArbol: '🎯', ruta: '/configuracion-reporte/indicadores', permiso: 'configuracion_reporte.indicadores', keywords: ['indicadores', 'gri', 'literales', 'requisitos', 'tabla asg'] },
-              { id: 'plantillas', label: 'Plantillas de tabla', alt: 'Plantillas de tabla', imagen: 'assets/images/asg-plantillas.png', iconoArbol: '🧾', ruta: '/configuracion-reporte/plantillas', permiso: 'configuracion_reporte.plantillas', keywords: ['plantillas', 'tablas', 'filas', 'columnas', 'cuadros', 'totales'] },
+              { id: 'indicadores', label: 'Indicadores', alt: 'Indicadores', icono: 'fas fa-crosshairs', iconoArbol: '🎯', ruta: '/configuracion-reporte/indicadores', permiso: 'configuracion_reporte.indicadores', keywords: ['indicadores', 'gri', 'literales', 'requisitos', 'tabla asg'] },
+              { id: 'plantillas', label: 'Plantillas de tabla', alt: 'Plantillas de tabla', icono: 'fas fa-table', iconoArbol: '🧾', ruta: '/configuracion-reporte/plantillas', permiso: 'configuracion_reporte.plantillas', keywords: ['plantillas', 'tablas', 'filas', 'columnas', 'cuadros', 'totales'] },
               { id: 'indicadores-clave', label: 'Indicadores clave', alt: 'Indicadores clave', icono: 'fas fa-bullseye', iconoArbol: '📌', ruta: '/configuracion-reporte/indicadores-clave', permiso: 'configuracion_reporte.indicadores_clave', keywords: ['indicadores clave', 'kpi', 'tablero', 'metas'] }
             ]
           },
@@ -240,11 +241,11 @@ export class MenuModulosService {
             claseIcono: 'cargue',
             iconoArbol: '📤',
             alt: 'Cargue histórico',
-            imagen: 'assets/images/asg-datos.png',
+            icono: 'fas fa-database',
             permisos: ['configuracion_reporte.cargue_historico'],
             keywords: ['cargue', 'historico', 'excel'],
             opciones: [
-              { id: 'cargue-historico', label: 'Cargue histórico', alt: 'Cargue histórico', imagen: 'assets/images/asg-cargue-historico.png', iconoArbol: '📤', ruta: '/configuracion-reporte/cargue-historico', permiso: 'configuracion_reporte.cargue_historico', columna: 'col-12', keywords: ['cargue', 'historico', 'excel', 'importar', 'años anteriores', 'plantilla'] }
+              { id: 'cargue-historico', label: 'Cargue histórico', alt: 'Cargue histórico', icono: 'fas fa-clock-rotate-left', iconoArbol: '📤', ruta: '/configuracion-reporte/cargue-historico', permiso: 'configuracion_reporte.cargue_historico', columna: 'col-12', keywords: ['cargue', 'historico', 'excel', 'importar', 'años anteriores', 'plantilla'] }
             ]
           },
           {
@@ -350,7 +351,7 @@ export class MenuModulosService {
         id: 'administracion',
         label: 'Administración',
         iconoArbol: '🏛️',
-        imagen: '/assets/images/administracion.png',
+        icono: 'fas fa-building-columns',
         permiso: 'administracion.ver',
         ruta: '/administracion',
         rutaLabel: 'Módulo administración',
@@ -363,7 +364,7 @@ export class MenuModulosService {
         id: 'datos-maestros',
         label: 'Registro de Datos Maestros',
         iconoArbol: '🗃️',
-        imagen: '/assets/images/datos-maestros.png',
+        icono: 'fas fa-folder-tree',
         descripcion: 'Seguridad, apariencia y configuración de la IA',
         claseIcono: 'datos-maestros',
         textoAccion: 'Administrar',
@@ -381,14 +382,14 @@ export class MenuModulosService {
             claseIcono: 'seguridad',
             iconoArbol: '🔐',
             alt: 'Seguridad',
-            imagen: 'assets/images/seguridad.png',
+            icono: 'fas fa-lock',
             permisos: ['admin.permisos_rol', 'admin.usuarios', 'admin.roles', 'admin.usuarios_x_rol', 'admin.sso', 'admin.seguridad_acceso'],
             keywords: ['accesos', 'claves', 'perfiles', 'roles'],
             opciones: [
-              { id: 'usuarios', label: 'Usuarios', alt: 'Usuarios', imagen: 'assets/images/usuarios.png', iconoArbol: '👤', ruta: '/administracion/datos-maestros/usuarios', permiso: 'admin.usuarios', keywords: ['cuentas', 'accesos', 'login', 'claves', 'areas'] },
-              { id: 'roles', label: 'Roles', alt: 'Roles', imagen: 'assets/images/roles.png', iconoArbol: '🎭', ruta: '/administracion/datos-maestros/roles', permiso: 'admin.roles', keywords: ['perfiles'] },
-              { id: 'usuarios-x-rol', label: 'Usuarios por Rol', alt: 'Usuarios por Rol', imagen: 'assets/images/roles.png', iconoArbol: '👥', ruta: '/administracion/datos-maestros/usuarios-x-rol', permiso: 'admin.usuarios_x_rol', keywords: ['asignar usuarios', 'asignacion masiva'] },
-              { id: 'permisos', label: 'Permisos por Rol', alt: 'Permisos', imagen: 'assets/images/permisos.png', iconoArbol: '🔐', ruta: '/administracion/datos-maestros/permisos', permiso: 'admin.permisos_rol', keywords: ['roles', 'permisos', 'accesos', 'opciones'] },
+              { id: 'usuarios', label: 'Usuarios', alt: 'Usuarios', icono: 'fas fa-user', iconoArbol: '👤', ruta: '/administracion/datos-maestros/usuarios', permiso: 'admin.usuarios', keywords: ['cuentas', 'accesos', 'login', 'claves', 'areas'] },
+              { id: 'roles', label: 'Roles', alt: 'Roles', icono: 'fas fa-user-tag', iconoArbol: '🎭', ruta: '/administracion/datos-maestros/roles', permiso: 'admin.roles', keywords: ['perfiles'] },
+              { id: 'usuarios-x-rol', label: 'Usuarios por Rol', alt: 'Usuarios por Rol', icono: 'fas fa-users', iconoArbol: '👥', ruta: '/administracion/datos-maestros/usuarios-x-rol', permiso: 'admin.usuarios_x_rol', keywords: ['asignar usuarios', 'asignacion masiva'] },
+              { id: 'permisos', label: 'Permisos por Rol', alt: 'Permisos', icono: 'fas fa-key', iconoArbol: '🔐', ruta: '/administracion/datos-maestros/permisos', permiso: 'admin.permisos_rol', keywords: ['roles', 'permisos', 'accesos', 'opciones'] },
               { id: 'seguridad-acceso', label: 'Seguridad de acceso', alt: 'Seguridad de acceso', icono: 'fas fa-shield-halved', iconoArbol: '🛡️', ruta: '/administracion/datos-maestros/seguridad-acceso', permiso: 'admin.seguridad_acceso', keywords: ['segundo factor', 'mfa', 'autenticador', 'correo', 'notificaciones', 'avisos'] },
               { id: 'sso', label: 'Inicio con Microsoft', alt: 'Inicio con Microsoft', icono: 'fab fa-microsoft', iconoArbol: '🪟', ruta: '/administracion/datos-maestros/sso', permiso: 'admin.sso', keywords: ['entra id', 'azure', 'microsoft', 'sso', 'office 365'] }
             ]
@@ -400,13 +401,13 @@ export class MenuModulosService {
             claseIcono: 'configuracion',
             iconoArbol: '⚙️',
             alt: 'Configuración',
-            imagen: 'assets/images/configuracion.png',
+            icono: 'fas fa-gear',
             permisos: ['admin.apariencia', 'admin.configuracion_ia', 'admin.documentacion', 'admin.integraciones', 'admin.exportacion'],
             keywords: ['parametros', 'ajustes', 'setup'],
             opciones: [
-              { id: 'apariencia', label: 'Apariencia', alt: 'Apariencia', imagen: 'assets/images/apariencia.png', iconoArbol: '🎨', ruta: '/administracion/datos-maestros/apariencia', permiso: 'admin.apariencia', keywords: ['apariencia', 'colores', 'color', 'marca', 'logo', 'fondo'] },
-              { id: 'configuracion-ia', label: 'Configuración IA', alt: 'Configuración IA', imagen: 'assets/images/configuracion-ia.png', iconoArbol: '🤖', ruta: '/administracion/datos-maestros/configuracion-ia', permiso: 'admin.configuracion_ia', keywords: ['ia', 'inteligencia artificial', 'gemini', 'llaves'] },
-              { id: 'documentacion-sistema', label: 'Documentación', alt: 'Documentación', imagen: 'assets/images/documentacion_configuracion.png', iconoArbol: '📖', ruta: '/administracion/datos-maestros/documentacion-sistema', permiso: 'admin.documentacion', keywords: ['ayuda', 'manual', 'opciones del sistema'] },
+              { id: 'apariencia', label: 'Apariencia', alt: 'Apariencia', icono: 'fas fa-palette', iconoArbol: '🎨', ruta: '/administracion/datos-maestros/apariencia', permiso: 'admin.apariencia', keywords: ['apariencia', 'colores', 'color', 'marca', 'logo', 'fondo'] },
+              { id: 'configuracion-ia', label: 'Configuración IA', alt: 'Configuración IA', icono: 'fas fa-wand-magic-sparkles', iconoArbol: '🤖', ruta: '/administracion/datos-maestros/configuracion-ia', permiso: 'admin.configuracion_ia', keywords: ['ia', 'inteligencia artificial', 'gemini', 'llaves'] },
+              { id: 'documentacion-sistema', label: 'Documentación', alt: 'Documentación', icono: 'fas fa-book', iconoArbol: '📖', ruta: '/administracion/datos-maestros/documentacion-sistema', permiso: 'admin.documentacion', keywords: ['ayuda', 'manual', 'opciones del sistema'] },
               { id: 'energy-master', label: 'Energy Master', alt: 'Energy Master', icono: 'fas fa-plug-circle-bolt', iconoArbol: '🔌', ruta: '/administracion/datos-maestros/energy-master', permiso: 'admin.integraciones', keywords: ['integracion', 'energia', 'agua', 'api', 'token'] },
               { id: 'exportacion', label: 'Exportar información', alt: 'Exportar información', icono: 'fas fa-file-zipper', iconoArbol: '📦', ruta: '/administracion/datos-maestros/exportacion', permiso: 'admin.exportacion', keywords: ['exportar', 'descargar todo', 'zip', 'respaldo', 'portabilidad'] }
             ]
@@ -457,6 +458,7 @@ export class MenuModulosService {
         titulo: submodulo.rutaLabel || submodulo.label,
         descripcion: submodulo.descripcion ?? '',
         imagen: submodulo.imagen,
+        icono: submodulo.icono,
         claseIcono: submodulo.claseIcono ?? submodulo.id,
         textoAccion: submodulo.textoAccion ?? 'Administrar',
         permiso: submodulo.permiso,
@@ -470,6 +472,7 @@ export class MenuModulosService {
         titulo: opcion.label,
         descripcion: opcion.descripcion ?? '',
         imagen: opcion.imagen,
+        icono: opcion.icono,
         claseIcono: opcion.claseIcono ?? opcion.id,
         textoAccion: opcion.textoAccion ?? 'Administrar',
         permiso: opcion.permiso,
@@ -658,7 +661,7 @@ export class MenuModulosService {
 
     // Resalta cada palabra encontrada (la búsqueda es por palabras, no por frase)
     const html = resaltarPalabras(texto, buscado,
-      '<mark style="background:var(--color-principal, #667eea);color:#1A1A1A;border-radius:3px;padding:0 2px;font-weight:700;">');
+      '<mark style="background:var(--color-principal, #D98A46);color:#1A1A1A;border-radius:3px;padding:0 2px;font-weight:700;">');
     return html ? this.sanitizer.bypassSecurityTrustHtml(html) : texto;
   }
 }

@@ -76,7 +76,7 @@ export class MiPerfilComponent implements OnInit {
       showCancelButton: true,
       confirmButtonText: 'Quitar',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: 'var(--color-principal, #667eea)'
+      confirmButtonColor: 'var(--color-principal, #D98A46)'
     });
     if (!clave) return;
     this.autenticacionService.desactivarMfa(clave).subscribe({

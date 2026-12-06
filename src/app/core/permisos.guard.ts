@@ -47,7 +47,7 @@ export class PermisosGuard implements CanActivate {
       text: 'No tienes permisos para acceder a esta sección',
       icon: 'warning',
       confirmButtonText: 'Entendido',
-      confirmButtonColor: 'var(--color-principal, #667eea)',
+      confirmButtonColor: 'var(--color-principal, #D98A46)',
     });
 
     this.router.navigate(['/menu']);
