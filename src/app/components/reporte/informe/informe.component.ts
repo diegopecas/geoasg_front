@@ -37,13 +37,13 @@ export class InformeComponent {
     { clave: 'estado_texto', alias: 'Estado', alinear: 'centrado' },
     { clave: 'narrativa', alias: 'Texto del informe', alinear: 'centrado' },
   ];
-  accionesTablas = [{ id: 'abrir', label: 'Ver tabla y su texto', icono: '/assets/images/asg-informe-word.png' }];
+  accionesTablas = [{ id: 'abrir', label: 'Ver tabla y su texto', iconoClase: 'fas fa-file-lines' }];
   titulosInformes = [
     { clave: 'titulo', alias: 'Informe', alinear: 'izquierda' },
     { clave: 'estado', alias: 'Estado', alinear: 'centrado' },
     { clave: 'usuario', alias: 'Generado por', alinear: 'izquierda' },
   ];
-  accionesInformes = [{ id: 'descargar', label: 'Descargar Word', icono: '/assets/images/asg-informe-word.png' }];
+  accionesInformes = [{ id: 'descargar', label: 'Descargar Word', iconoClase: 'fas fa-file-word' }];
 
   constructor(
     private capturasService: CapturasService,

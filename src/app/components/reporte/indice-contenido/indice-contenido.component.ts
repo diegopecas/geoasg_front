@@ -46,7 +46,7 @@ export class IndiceContenidoComponent {
   constructor(private servicio: RespuestasIndicadorService, permisos: PermisosService) {
     this.puedeEditar = permisos.tienePermiso('reporte.indice');
     if (this.puedeEditar) {
-      this.acciones = [{ id: 'editar-fila', label: 'Editar ubicación y verificación', icono: '/assets/images/asg-indice.png' }];
+      this.acciones = [{ id: 'editar-fila', label: 'Editar ubicación y verificación', iconoClase: 'fas fa-list-check' }];
     }
   }
 

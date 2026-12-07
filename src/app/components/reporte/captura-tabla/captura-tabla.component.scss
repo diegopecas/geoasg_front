@@ -75,7 +75,7 @@
     text-align: center;
 
     &.anio-actual {
-      background: #4c51bf;
+      background: #B8560F;
     }
   }
 
@@ -98,7 +98,7 @@
     white-space: normal;
 
     &.anio-actual {
-      background: #e0e4fb;
+      background: #fdeedf;
     }
   }
 
@@ -123,20 +123,25 @@
       box-shadow: inset 0 0 0 2px #f59e0b;
     }
 
+    // Recién pegada desde Excel: sombreada hasta guardar, para ver qué quedó (aunque tenga alerta)
+    &.pegada {
+      background: #e7f5ea;
+    }
+
     &.invalida {
       box-shadow: inset 0 0 0 2px #dc2626;
     }
 
     &.total {
-      background: #eef0fb;
+      background: #fdf3ea;
       font-weight: 700;
-      color: #3730a3;
+      color: #8F420B;
     }
   }
 
   .fila-total th,
   .fila-total td {
-    background: #eef0fb;
+    background: #fdf3ea;
     font-weight: 700;
   }
 

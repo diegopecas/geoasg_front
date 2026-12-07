@@ -88,7 +88,7 @@ export class GestionUsuariosComponent implements OnInit {
   crearAcciones() {
     // Sin eliminar: los usuarios solo se inactivan para conservar la trazabilidad
     this.acciones = [
-      { id: 'clave', label: 'Restablecer clave', icono: '/assets/images/seguridad.png' },
+      { id: 'clave', label: 'Restablecer clave', iconoClase: 'fas fa-key' },
       { id: 'estado', label: 'Activar / Inactivar', iconoClase: 'fas fa-toggle-on' },
       { id: 'mfa', label: 'Restablecer segundo factor', iconoClase: 'fas fa-shield-halved' },
     ];

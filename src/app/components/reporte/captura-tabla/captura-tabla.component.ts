@@ -50,6 +50,8 @@ export class CapturaTablaComponent implements OnInit {
   edicion: { [clave: string]: string } = {};
   notaArea = '';
   hayCambios = false;
+  // Celdas pegadas desde Excel que todavía no se han guardado
+  celdasPegadas = new Set<string>();
 
   pestana: 'tabla' | 'narrativa' | 'soportes' | 'historial' = 'tabla';
   historial: any[] = [];
@@ -189,9 +191,18 @@ export class CapturaTablaComponent implements OnInit {
     if (texto === null || texto === undefined) return null;
     let t = String(texto).trim().replace(/\s/g, '');
     if (t === '' || t === '-' || t === '–') return null;
-    // Acepta 1.234,56 (Colombia) y 1234.56
-    if (t.includes(',')) {
-      t = t.replace(/\./g, '').replace(',', '.');
+    // Acepta 1.234,56 (Colombia), 1,234.56 (Excel o Google en inglés), 1234.56 y 2.610 / 2,610 como miles
+    const tieneComa = t.includes(',');
+    const tienePunto = t.includes('.');
+    if (tieneComa && tienePunto) {
+      // Con los dos separadores, el último es el decimal
+      t = t.lastIndexOf(',') > t.lastIndexOf('.') ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '');
+    } else if (tieneComa || tienePunto) {
+      const separador = tieneComa ? ',' : '.';
+      const partes = t.split(separador);
+      // Es separador de miles si se repite o si deja grupos de tres dígitos en una tabla de menos de tres decimales
+      const esMiles = partes.length > 2 || (partes[1].length === 3 && this.decimales < 3);
+      t = esMiles ? partes.join('') : partes.join('.');
     }
     const n = Number(t);
     return isNaN(n) ? null : n;
@@ -336,12 +347,14 @@ export class CapturaTablaComponent implements OnInit {
         const c = this.columnas[cj];
         if (this.esEditable(f, c)) {
           this.edicion[this.claveCelda(f, c)] = valor.trim();
+          this.celdasPegadas.add(this.claveCelda(f, c));
           pegadas++;
         }
       });
     });
     if (pegadas > 0) {
       this.hayCambios = true;
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `Se pegaron ${pegadas} valores. Revísalos y guarda.`, timer: 2600, showConfirmButton: false });
     }
   }
 
@@ -367,6 +380,7 @@ export class CapturaTablaComponent implements OnInit {
     this.capturasService.guardar({ id_plantilla: this.idPlantilla, id_periodo: this.idPeriodo, nota_area: this.notaArea || null, valores }).subscribe({
       next: () => {
         this.hayCambios = false;
+        this.celdasPegadas.clear();
         if (despues) {
           despues();
         } else {

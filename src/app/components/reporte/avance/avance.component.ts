@@ -37,7 +37,7 @@ export class AvanceComponent {
     { clave: 'nivel', alias: 'En revisión de', alinear: 'izquierda' },
     { clave: 'narrativa', alias: 'Narrativa', alinear: 'centrado' },
   ];
-  acciones = [{ id: 'abrir', label: 'Ver tabla', icono: '/assets/images/asg-mis-tablas.png' }];
+  acciones = [{ id: 'abrir', label: 'Ver tabla', iconoClase: 'fas fa-table-list' }];
 
   constructor(private capturasService: CapturasService, private router: Router) {}
 

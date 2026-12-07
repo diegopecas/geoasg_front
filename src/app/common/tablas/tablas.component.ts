@@ -79,6 +79,8 @@ export class TablasComponent implements OnChanges, OnInit {
   public todosSeleccionados: { [key: string]: boolean } = {};
   public cantidadFiltrosActivos: number = 0;
   public accionesMenuAbierto: { [key: string]: boolean } = {};
+  // Acciones cuya imagen no cargó: se muestran con ícono de Font Awesome
+  public iconoFallo: { [id: string]: boolean } = {};
   public registrosSeleccionados: Set<any> = new Set();
   public todosSeleccionadosPagina: boolean = false;
   public columnaOrdenada: string = '';

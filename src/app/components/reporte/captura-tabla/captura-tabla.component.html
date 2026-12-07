@@ -52,6 +52,7 @@
                 [class.bloqueada]="!esEditable(f, c)"
                 [class.alerta]="tieneAlerta(f, c)"
                 [class.invalida]="esInvalida(f, c)"
+                [class.pegada]="celdasPegadas.has(claveCelda(f, c))"
                 [title]="tieneAlerta(f, c) ? textoAlerta(f, c) : ''">
               <input *ngIf="esEditable(f, c) && puedeEditar; else soloLectura"
                      [id]="idCelda(i, j)"

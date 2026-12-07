@@ -32,7 +32,7 @@ export class MisTablasComponent {
     { clave: 'nivel', alias: 'En revisión de', alinear: 'izquierda' },
     { clave: 'ultima_actividad', alias: 'Última actividad', alinear: 'centrado' },
   ];
-  acciones = [{ id: 'abrir', label: 'Abrir tabla', icono: '/assets/images/asg-mis-tablas.png' }];
+  acciones = [{ id: 'abrir', label: 'Abrir tabla', iconoClase: 'fas fa-table-list' }];
 
   constructor(private capturasService: CapturasService, private router: Router) {}
 

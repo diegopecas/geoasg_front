@@ -61,8 +61,8 @@ export class RolesComponent implements OnInit {
 
   crearAcciones() {
     this.acciones = [
-      { id: 'permisos', label: 'Permisos', icono: '/assets/images/seguridad.png' },
-      { id: 'usuarios', label: 'Usuarios', icono: '/assets/images/colaboradores.png' },
+      { id: 'permisos', label: 'Permisos', iconoClase: 'fas fa-lock' },
+      { id: 'usuarios', label: 'Usuarios', iconoClase: 'fas fa-users' },
     ];
   }
 

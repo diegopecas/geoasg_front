@@ -483,14 +483,16 @@
                         class="me-2 accion-icono-fa"
                       ></i>
                       <img
-                        *ngIf="!accion.iconoClase && accion.icono"
+                        *ngIf="!accion.iconoClase && accion.icono && !iconoFallo[accion.id]"
                         [src]="accion.icono"
                         width="20"
                         class="me-2"
+                        (error)="iconoFallo[accion.id] = true"
                       />
+                      <!-- Sin ícono, o si la imagen no existe: ícono de Font Awesome -->
                       <i
-                        *ngIf="!accion.iconoClase && !accion.icono"
-                        class="fas fa-eye me-2 accion-icono-fa"
+                        *ngIf="!accion.iconoClase && (!accion.icono || iconoFallo[accion.id])"
+                        class="fas fa-circle-chevron-right me-2 accion-icono-fa"
                       ></i>
                       {{ accion.label }}
                     </a>

@@ -37,7 +37,7 @@ export class AprobacionesComponent {
     { clave: 'fecha_envio', alias: 'Fecha de envío', alinear: 'centrado' },
     { clave: 'adjuntos', alias: 'Soportes', alinear: 'centrado' },
   ];
-  acciones = [{ id: 'revisar', label: 'Revisar tabla', icono: '/assets/images/asg-aprobaciones.png' }];
+  acciones = [{ id: 'revisar', label: 'Revisar tabla', iconoClase: 'fas fa-clipboard-check' }];
 
   constructor(private capturasService: CapturasService, private router: Router) {}
 
